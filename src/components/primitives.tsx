@@ -1,0 +1,76 @@
+import type { ReactNode } from 'react'
+import { motion } from 'framer-motion'
+import TechIcon from './TechIcon'
+
+/** Section wrapper with a consistent max width and rhythm. */
+export function Section({
+  id,
+  children,
+  className = '',
+}: {
+  id?: string
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <section id={id} className={`scroll-mt-20 px-6 py-24 md:px-10 lg:py-32 ${className}`}>
+      <div className="mx-auto w-full max-w-7xl">{children}</div>
+    </section>
+  )
+}
+
+/** Eyebrow + heading + optional lead paragraph. */
+export function SectionHeader({
+  index,
+  title,
+  lead,
+}: {
+  index: string
+  title: string
+  lead?: string
+}) {
+  return (
+    <header className="mb-12 max-w-2xl">
+      <span className="font-mono text-xs tracking-[0.2em] text-jade-500 uppercase">{index}</span>
+      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-bone-100 md:text-4xl">
+        {title}
+      </h2>
+      {lead && <p className="mt-4 text-[15px] leading-relaxed text-bone-500">{lead}</p>}
+    </header>
+  )
+}
+
+/** Fade + lift on scroll into view. Fires once, short distance, no bounce. */
+export function Reveal({
+  children,
+  delay = 0,
+  className = '',
+}: {
+  children: ReactNode
+  delay?: number
+  className?: string
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/** Monospace tech tag with the technology's own glyph. */
+export function Tag({ name }: { name: string }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/8 bg-white/[0.03] px-2 py-1 font-mono text-[11px] tracking-tight text-bone-500">
+      <span className="text-bone-300">
+        <TechIcon name={name} size={11} />
+      </span>
+      {name}
+    </span>
+  )
+}

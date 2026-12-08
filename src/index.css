@@ -1,0 +1,89 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  /* Surfaces — near-black, warm-neutral rather than blue-grey */
+  --color-ink-950: #09090b;
+  --color-ink-900: #0d0d10;
+  --color-ink-850: #111113;
+  --color-ink-800: #17171a;
+  --color-ink-700: #212125;
+
+  /* Text */
+  --color-bone-100: #f4f4f3;
+  --color-bone-300: #c2c2c0;
+  --color-bone-500: #8a8a87;
+  --color-bone-600: #6a6a68;
+
+  /* Accent — muted jade. Deliberately not the default AI indigo/violet. */
+  --color-jade-400: #5fd3a4;
+  --color-jade-500: #35a47a;
+  --color-jade-600: #28805f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-bone-300);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv05' 1, 'ss03' 1;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-jade-500) 35%, transparent);
+    color: var(--color-bone-100);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-jade-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect users who asked the OS for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Thin scrollbar inside the project modal */
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-700) transparent;
+  }
+  .scroll-slim::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background: var(--color-ink-700);
+    border-radius: 999px;
+  }
+}
+
+/* Faint engineering grid used behind the hero. Static — no animation, no glow. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
