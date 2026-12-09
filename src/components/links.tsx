@@ -24,26 +24,6 @@ export function availability(project: Project): Availability[] {
   return out
 }
 
-/** Compact row of what-is-inside markers for a card. */
-export function AvailabilityRow({ project }: { project: Project }) {
-  const items = availability(project)
-  return (
-    <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
-      {items.map(({ key, label, icon: Icon }) => (
-        <li
-          key={key}
-          className={`flex items-center gap-1.5 font-mono text-[11px] ${
-            key === 'private' ? 'text-bone-600' : 'text-bone-500'
-          }`}
-        >
-          <Icon size={12} className={key === 'private' ? '' : 'text-jade-500'} />
-          {label}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 /** Extracts the 11-character video id from any YouTube URL form. */
 export function youtubeId(url: string): string | null {
   const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)

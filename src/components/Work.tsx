@@ -58,7 +58,7 @@ export default function Work() {
   const featured = projects.filter((p) => p.featured)
 
   return (
-    <Section id="work" padding="pt-8 pb-24 lg:pt-12 lg:pb-32">
+    <Section id="work" padding="pt-8 pb-16 lg:pt-12 lg:pb-20">
       <SectionHeader
         title="Things I built and still run"
         lead="Four projects that carry the most engineering weight: a distributed video pipeline, a rules engine, a mobile product with its own backend, and a multiplayer game system."
