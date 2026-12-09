@@ -4,7 +4,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Github } from 'lucide-react'
 import { CATEGORY_LABEL, projects, type Category, type Project } from '../data/portfolio'
 import { formatPeriodShort } from '../lib/period'
 import { Link } from '../router'
-import { Section, SectionHeader } from './primitives'
+import { SECTION_RHYTHM, Section, SectionHeader } from './primitives'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -190,7 +190,7 @@ export default function Archive() {
     <Section
       id="archive"
       className="border-t border-white/8"
-      padding="pt-16 pb-24 lg:pt-20 lg:pb-32"
+      padding={SECTION_RHYTHM}
     >
       <SectionHeader
         title="Everything else"

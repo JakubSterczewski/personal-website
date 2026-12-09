@@ -76,9 +76,12 @@ export default function Contact() {
     'w-full rounded-lg border border-white/8 bg-ink-900 px-3.5 py-2.5 text-[14px] text-bone-100 placeholder:text-bone-600 transition-colors focus:border-jade-600 focus:outline-none'
 
   return (
-    <Section id="contact" className="border-t border-white/8">
+    <Section
+      id="contact"
+      className="border-t border-white/8"
+      padding="pt-16 pb-24 lg:pt-20 lg:pb-28"
+    >
       <SectionHeader
-        index="03 — Contact"
         title="Let's talk"
         lead="I am open to engineering roles and to freelance web, mobile and UEFN work. Either way, the fastest route is the form or a direct email."
       />
@@ -126,7 +129,10 @@ export default function Contact() {
         </div>
 
         {/* Form */}
-        <form onSubmit={onSubmit} className="rounded-xl border border-white/8 bg-ink-850 p-6 sm:p-7">
+        <form
+          onSubmit={onSubmit}
+          className="rounded-xl border border-white/8 bg-ink-850 p-6 sm:p-7"
+        >
           {/* Web3Forms routes the submission to your inbox — no backend involved. */}
           <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
           <input
@@ -176,7 +182,13 @@ export default function Contact() {
               <span className="mb-2 block font-mono text-[11px] tracking-wide text-bone-600 uppercase">
                 Name
               </span>
-              <input name="name" required autoComplete="name" className={field} placeholder="Your name" />
+              <input
+                name="name"
+                required
+                autoComplete="name"
+                className={field}
+                placeholder="Your name"
+              />
             </label>
             <label className="block">
               <span className="mb-2 block font-mono text-[11px] tracking-wide text-bone-600 uppercase">
@@ -233,7 +245,10 @@ export default function Contact() {
           {state === 'error' && (
             <p className="mt-4 text-[13px] text-bone-300">
               Something went wrong. Please email me directly at{' '}
-              <a className="underline decoration-white/25 underline-offset-2" href={`mailto:${profile.email}`}>
+              <a
+                className="underline decoration-white/25 underline-offset-2"
+                href={`mailto:${profile.email}`}
+              >
                 {profile.email}
               </a>
               .

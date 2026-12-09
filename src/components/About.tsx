@@ -1,6 +1,6 @@
 import { Award, GraduationCap, Languages as LanguagesIcon } from 'lucide-react'
 import { certifications, education, interests, languages, skillGroups } from '../data/portfolio'
-import { Reveal, Section, SectionHeader, Tag } from './primitives'
+import { Reveal, SECTION_RHYTHM, Section, SectionHeader, Tag } from './primitives'
 
 function Card({
   title,
@@ -26,9 +26,8 @@ function Card({
 
 export default function About() {
   return (
-    <Section id="about" className="border-t border-white/8">
+    <Section id="about" className="border-t border-white/8" padding={SECTION_RHYTHM}>
       <SectionHeader
-        index="02 — Background"
         title="Skills, education and certifications"
         lead="No percentage bars. What I use regularly, where I studied, and what I have formally certified."
       />

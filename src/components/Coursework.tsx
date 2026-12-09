@@ -1,7 +1,10 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Github } from 'lucide-react'
 import { coursework, profile } from '../data/portfolio'
-import { Reveal, Section, SectionHeader } from './primitives'
+import { Reveal, SECTION_RHYTHM, Section, SectionHeader } from './primitives'
 import TechIcon from './TechIcon'
+
+/** Hand-picked ceiling — past this the list reads as an index, not a portfolio. */
+const MAX_TILES = 15
 
 /**
  * University coursework lives in its own organisation and in its own section.
@@ -10,15 +13,14 @@ import TechIcon from './TechIcon'
  */
 export default function Coursework() {
   return (
-    <Section id="coursework" className="border-t border-white/8">
+    <Section id="coursework" className="border-t border-white/8" padding={SECTION_RHYTHM}>
       <SectionHeader
-        index="01 — Coursework"
         title="University repositories"
         lead="Course assignments from my Computer Science degree at PJATK, each in its own public repository. Short exercises rather than products — included so the record is complete."
       />
 
       <div className="grid gap-px overflow-hidden rounded-xl border border-white/8 bg-white/8 sm:grid-cols-2 lg:grid-cols-3">
-        {coursework.map((c, i) => (
+        {coursework.slice(0, MAX_TILES).map((c, i) => (
           <Reveal key={c.code} delay={Math.min(i, 6) * 0.03} className="h-full">
             <a
               href={c.url}
@@ -51,10 +53,11 @@ export default function Coursework() {
         href={profile.githubUniversity}
         target="_blank"
         rel="noreferrer"
-        className="mt-6 inline-flex items-center gap-1.5 font-mono text-[12px] text-bone-500 transition-colors hover:text-bone-100"
+        className="mt-6 inline-flex items-center gap-2 rounded-md border border-white/12 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-bone-100 transition-colors hover:border-white/22 hover:bg-white/[0.07]"
       >
-        github.com/JakubSterczewski-University
-        <ArrowUpRight size={13} />
+        <Github size={15} className="text-bone-400" />
+        All university repositories
+        <ArrowUpRight size={14} className="text-bone-500" />
       </a>
     </Section>
   )

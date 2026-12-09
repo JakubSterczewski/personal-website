@@ -2,6 +2,9 @@ import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import TechIcon from './TechIcon'
 
+/** Vertical rhythm shared by every section below the hero. */
+export const SECTION_RHYTHM = 'pt-16 pb-16 lg:pt-20 lg:pb-20'
+
 /** Section wrapper with a consistent max width and rhythm. */
 export function Section({
   id,
