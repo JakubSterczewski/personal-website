@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { coursework, profile } from '../data/portfolio'
 import { Reveal, SECTION_RHYTHM, Section, SectionHeader } from './primitives'
 import TechIcon from './TechIcon'
@@ -53,11 +53,10 @@ export default function Coursework() {
         href={profile.githubUniversity}
         target="_blank"
         rel="noreferrer"
-        className="mt-6 inline-flex items-center gap-2 rounded-md border border-white/12 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-bone-100 transition-colors hover:border-white/22 hover:bg-white/[0.07]"
+        className="mt-6 inline-flex items-center gap-1.5 font-mono text-[12px] text-bone-500 transition-colors hover:text-bone-100"
       >
-        <Github size={15} className="text-bone-400" />
-        All university repositories
-        <ArrowUpRight size={14} className="text-bone-500" />
+        github.com/JakubSterczewski-University
+        <ArrowUpRight size={13} />
       </a>
     </Section>
   )
