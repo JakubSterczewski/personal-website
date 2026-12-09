@@ -1,4 +1,4 @@
-import { Award, GraduationCap } from 'lucide-react'
+import { Award, GraduationCap, Layers } from 'lucide-react'
 import { certifications, education, skillGroups } from '../data/portfolio'
 import { Reveal, SECTION_RHYTHM, Section, SectionHeader, Tag } from './primitives'
 
@@ -38,7 +38,7 @@ export default function About() {
 
       <div className="grid items-start gap-4 lg:grid-cols-3">
         <Reveal className="lg:col-span-2">
-          <Card title="Technologies" className="h-full">
+          <Card title="Technologies" icon={Layers} className="h-full">
             <div className="space-y-6">
               {skillGroups.map((g) => (
                 <div key={g.label}>
