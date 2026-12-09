@@ -38,7 +38,7 @@ export default function ProjectMedia({
       <div className={`relative overflow-hidden bg-ink-900 ${className}`}>
         <div className="bg-grid absolute inset-0 opacity-50" />
         <div className="relative grid h-full place-items-center overflow-hidden p-5">
-          <pre className="font-mono text-[9.5px] leading-[2] whitespace-pre text-bone-500 sm:text-[11px]">
+          <pre className="font-mono text-[9.5px] leading-[2] whitespace-pre text-bone-500 sm:text-[12px]">
             {project.diagram.join('\n')}
           </pre>
         </div>

@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { CATEGORY_LABEL, projects, type Category, type Project } from '../data/portfolio'
+import { formatPeriodShort } from '../lib/period'
+import { Link } from '../router'
 import { Section, SectionHeader, Tag } from './primitives'
 import { AvailabilityRow } from './links'
 
@@ -14,17 +16,19 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: 'systems', label: CATEGORY_LABEL.systems },
 ]
 
-function ArchiveRow({ project, onOpen }: { project: Project; onOpen: () => void }) {
+function ArchiveRow({ project }: { project: Project }) {
   return (
-    <motion.article
+    <motion.div
       layout
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      onClick={onOpen}
-      className="group cursor-pointer rounded-lg border border-white/8 bg-ink-850/60 p-5 transition-colors duration-300 hover:border-white/18 hover:bg-ink-850"
     >
+      <Link
+        to={`/projects/${project.id}`}
+        className="group block h-full rounded-lg border border-white/8 bg-ink-850/60 p-5 transition-colors duration-300 hover:border-white/18 hover:bg-ink-850"
+      >
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="flex items-start gap-1.5 text-[15px] font-medium tracking-tight text-bone-100">
           {project.title}
@@ -33,11 +37,9 @@ function ArchiveRow({ project, onOpen }: { project: Project; onOpen: () => void 
             className="mt-0.5 shrink-0 text-bone-600 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-jade-400"
           />
         </h3>
-        {project.period && (
-          <span className="shrink-0 font-mono text-[11px] whitespace-nowrap text-bone-600">
-            {project.period}
-          </span>
-        )}
+        <span className="shrink-0 font-mono text-[11px] whitespace-nowrap text-bone-600">
+          {formatPeriodShort(project)}
+        </span>
       </div>
 
       <p className="mt-2 text-[13.5px] leading-relaxed text-bone-500">{project.hook}</p>
@@ -53,14 +55,15 @@ function ArchiveRow({ project, onOpen }: { project: Project; onOpen: () => void 
         )}
       </div>
 
-      <div className="mt-4">
-        <AvailabilityRow project={project} />
-      </div>
-    </motion.article>
+        <div className="mt-4">
+          <AvailabilityRow project={project} />
+        </div>
+      </Link>
+    </motion.div>
   )
 }
 
-export default function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
+export default function Archive() {
   const [filter, setFilter] = useState<Filter>('all')
 
   const rest = useMemo(() => projects.filter((p) => !p.featured), [])
@@ -110,7 +113,7 @@ export default function Archive({ onOpen }: { onOpen: (p: Project) => void }) {
       <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => (
-            <ArchiveRow key={p.id} project={p} onOpen={() => onOpen(p)} />
+            <ArchiveRow key={p.id} project={p} />
           ))}
         </AnimatePresence>
       </motion.div>

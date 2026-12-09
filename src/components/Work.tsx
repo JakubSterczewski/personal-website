@@ -1,36 +1,31 @@
 import { ArrowUpRight } from 'lucide-react'
 import { CATEGORY_LABEL, projects, type Project } from '../data/portfolio'
+import { formatPeriodShort } from '../lib/period'
+import { Link } from '../router'
 import { Reveal, Section, SectionHeader, Tag } from './primitives'
 import ProjectMedia from './ProjectMedia'
 import { AvailabilityButtons } from './links'
 
 /**
  * Featured card: copy on the left, the project's own visual bleeding off the
- * right edge. The whole card opens the modal; the link buttons inside it go
- * straight to the demo or the repo.
+ * right edge. The card is a link to the project page; the buttons inside it
+ * jump straight to the demo or the repo instead.
  */
-function FeaturedCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+function FeaturedCard({ project }: { project: Project }) {
   return (
-    <article
-      onClick={onOpen}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onOpen()
-        }
-      }}
-      className="group relative flex h-full w-full cursor-pointer overflow-hidden rounded-xl border border-white/8 bg-ink-850 transition-colors duration-300 hover:border-white/18"
+    <Link
+      to={`/projects/${project.id}`}
+      aria-label={project.title}
+      className="group relative flex h-full w-full overflow-hidden rounded-xl border border-white/8 bg-ink-850 transition-colors duration-300 hover:border-white/18"
     >
       <div className="flex min-w-0 flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-mono text-[11px] tracking-[0.16em] text-bone-600 uppercase">
             {CATEGORY_LABEL[project.category]}
           </span>
-          {project.period && (
-            <span className="font-mono text-[11px] text-bone-600">· {project.period}</span>
-          )}
+          <span className="font-mono text-[11px] text-bone-600">
+            · {formatPeriodShort(project)}
+          </span>
           {project.status === 'in-progress' && (
             <span className="font-mono text-[11px] text-jade-400">In progress</span>
           )}
@@ -69,11 +64,11 @@ function FeaturedCard({ project, onOpen }: { project: Project; onOpen: () => voi
         </div>
         <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-ink-850 to-transparent" />
       </div>
-    </article>
+    </Link>
   )
 }
 
-export default function Work({ onOpen }: { onOpen: (p: Project) => void }) {
+export default function Work() {
   const featured = projects.filter((p) => p.featured)
 
   return (
@@ -87,7 +82,7 @@ export default function Work({ onOpen }: { onOpen: (p: Project) => void }) {
       <div className="grid gap-5 lg:grid-cols-2">
         {featured.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.06} className="h-full">
-            <FeaturedCard project={p} onOpen={() => onOpen(p)} />
+            <FeaturedCard project={p} />
           </Reveal>
         ))}
       </div>

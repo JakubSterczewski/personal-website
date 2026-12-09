@@ -20,7 +20,7 @@ w modalu generują się z tego pliku.
 
 | Chcesz zmienić | Edytuj |
 | --- | --- |
-| Dodać / opisać projekt | tablica `projects` |
+| Dodać / opisać projekt (i jego podstronę) | tablica `projects` |
 | Przenieść projekt na górę strony | `featured: true` |
 | Certyfikaty, języki, edukacja, umiejętności | `certifications`, `languages`, `education`, `skillGroups` |
 | Repozytoria uczelniane | `coursework` |
@@ -40,8 +40,10 @@ linków, które faktycznie podasz:
   category: 'web',            // 'web' | 'gamedev' | 'systems'
   featured: true,             // pominięte -> trafia do archiwum
   status: 'in-progress',      // 'shipped' | 'in-progress' | 'archived'
-  period: '2025',
+  startedAt: '2021-04',       // 'YYYY' albo 'YYYY-MM'
+  endedAt: 'present',         // 'YYYY', 'YYYY-MM', 'present', albo pomiń
   context: 'Commission',      // opcjonalna etykieta na karcie
+  facts: [{ label: 'Role', value: 'Solo' }], // dodatkowe wiersze w tabelce
   overview: 'Dwa–trzy zdania w modalu.',
   highlights: ['Konkret techniczny', 'Drugi konkret'],
   stack: ['React', 'TypeScript'],
@@ -65,6 +67,37 @@ Nazwy ze `stack`, `stages` i `skillGroups` są automatycznie mapowane na logotyp
 Sufiksy wersji są obcinane, więc `React 19` trafia na ikonę React bez dodatkowego
 wpisu. Nazwa bez logotypu (np. „Rule engine", „Level Design") dostaje neutralny
 znacznik — nic się nie psuje. Żeby dodać mapowanie, dopisz wpis do `ICONS`.
+
+### Daty i czas trwania
+
+`startedAt` / `endedAt` sterują etykietą okresu **i** wyliczanym czasem trwania
+(`src/lib/period.ts`). Czas trwania pokazuje się tylko wtedy, gdy znasz miesiąc
+rozpoczęcia — przy samym roku wyświetla się sam zakres, żeby nie podawać liczby,
+której nie da się obronić. `endedAt: 'present'` liczy do dziś („5 years 8 months
+and counting") i aktualizuje się samo.
+
+## Podstrony projektów
+
+Każdy projekt ma własny adres: `/projects/<id>`, gdzie `id` to pole `id` z
+`portfolio.ts`. Kliknięcie w kartę (na stronie głównej i w archiwum) prowadzi na
+tę podstronę — nie ma już modala.
+
+Routing obsługuje `src/router.tsx` (~120 linii, bez react-routera). Linki są
+prawdziwymi `<a>`, więc środkowy przycisk myszy i „otwórz w nowej karcie"
+działają normalnie.
+
+`npm run build` uruchamia na końcu `scripts/prerender.mjs`, który tworzy
+`dist/projects/<id>/index.html` dla każdego projektu — z własnym `<title>`,
+opisem i tagami Open Graph. Dzięki temu:
+
+- wklejony link do projektu ładnie się rozwija na LinkedIn, Slacku i Discordzie,
+- wyszukiwarka widzi właściwy tytuł i opis zamiast jednego dla całej strony,
+- wejście bezpośrednio na `/projects/...` trafia na realny plik, więc serwer nie
+  potrzebuje nawet przepisywania URL-i dla tych ścieżek.
+
+Skrypt czyta `src/data/portfolio.ts` tekstowo, więc nie wymaga osobnej
+kompilacji. Jeśli kiedyś przestanie znajdować projekty, przerwie build
+komunikatem zamiast po cichu wgrać niepełny katalog.
 
 ## Formularz kontaktowy
 

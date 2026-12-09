@@ -23,8 +23,16 @@ export interface Project {
   /** `featured` projects get the big cards; the rest live in the archive. */
   featured?: boolean
   status?: ProjectStatus
-  /** Free-form period label, e.g. "2025" or "Apr 2021 – Present". */
-  period?: string
+  /**
+   * When the work started: 'YYYY' or 'YYYY-MM'. With month precision the
+   * project page also shows how long it ran; with year precision it shows the
+   * range only, rather than implying a number I cannot back up.
+   */
+  startedAt: string
+  /** 'YYYY' / 'YYYY-MM' when it finished, or 'present' if still running. */
+  endedAt?: string
+  /** Extra rows in the project page's fact table. */
+  facts?: { label: string; value: string }[]
   /** Shown as a small label on the card, e.g. "Commission". */
   context?: string
   /** Two or three sentences in the modal. */
@@ -65,7 +73,8 @@ export const projects: Project[] = [
     category: 'web',
     featured: true,
     status: 'shipped',
-    period: '2025',
+    startedAt: '2025',
+    endedAt: 'present',
     overview:
       'A Next.js application that generates UGC-style videos end to end: pick or upload an avatar, pick an ElevenLabs voice, write the line, and a background worker returns a rendered 9:16 MP4. Rendering takes minutes, so nothing happens inside the HTTP request — the web layer only enqueues work and the queue owns the rest.',
     highlights: [
@@ -107,7 +116,7 @@ export const projects: Project[] = [
     category: 'web',
     featured: true,
     status: 'shipped',
-    period: '2025',
+    startedAt: '2025',
     overview:
       'A fullstack Next.js tool that evaluates purchase requests against a configurable policy rule set and routes them to the right approvers. Built MVP-first, with every architectural decision written down and justified in the repository rather than left implicit in the code.',
     highlights: [
@@ -140,7 +149,8 @@ export const projects: Project[] = [
     category: 'web',
     featured: true,
     status: 'in-progress',
-    period: '2025',
+    startedAt: '2025',
+    endedAt: 'present',
     overview:
       'A cross-platform mobile app built with Expo and Supabase where users catalogue what they own and post outfits for the community. Designed first in Figma, then implemented against that design; the generated starting point was refactored by hand to match the component architecture I wanted to end up with.',
     highlights: [
@@ -166,7 +176,8 @@ export const projects: Project[] = [
     category: 'gamedev',
     featured: true,
     status: 'shipped',
-    period: '2024 – 2025',
+    startedAt: '2024',
+    endedAt: '2025',
     overview:
       'A Fortnite island with three country-themed environments and a Verse codebase built around one problem: a public lobby where players appear and vanish mid-round. Most of the scripting is state management rather than game rules.',
     highlights: [
@@ -189,7 +200,7 @@ export const projects: Project[] = [
     hook: 'Backend-free catalogue panel for the Wardrobe app, where the database — not React — enforces access.',
     category: 'web',
     status: 'shipped',
-    period: '2025',
+    startedAt: '2025',
     overview:
       'A small React + Vite panel for adding verified items to the Wardrobe catalogue. It runs entirely on the public anon key, which forced the interesting constraint: every real check has to live in Postgres, because anything in the client can be skipped with curl.',
     highlights: [
@@ -208,7 +219,7 @@ export const projects: Project[] = [
     hook: 'One parameterised Terraform stack that provisions a multi-AZ, auto-scaled WordPress deployment from scratch.',
     category: 'systems',
     status: 'shipped',
-    period: '2025',
+    startedAt: '2025',
     overview:
       'Infrastructure as code for a production-shaped WordPress deployment. A single stack, parameterised by region and environment, builds everything from the VPC up to auto-scaled application instances — with Terraform validating both inputs and rejecting anything outside the allowed set.',
     highlights: [
@@ -236,7 +247,7 @@ export const projects: Project[] = [
     hook: 'Node.js training tracker built around a genuine many-to-many schema with deliberate cascade strategies.',
     category: 'web',
     status: 'shipped',
-    period: '2025',
+    startedAt: '2025',
     overview:
       'A server-rendered Node.js application for planning workouts, backed by SQLite. The substance is in the data model: an association entity with its own attributes, and a referential-integrity strategy chosen per relation rather than defaulted.',
     highlights: [
@@ -255,7 +266,7 @@ export const projects: Project[] = [
     hook: 'Team web platform where I owned the full visual design in Figma and the responsive frontend build.',
     category: 'web',
     status: 'shipped',
-    period: '2024',
+    startedAt: '2024',
     overview:
       'A collaborative team project covering both design and development. I produced the complete visual design and interactive prototypes in Figma, then implemented the frontend from my own design — which kept the handoff loss at zero.',
     highlights: [
@@ -274,10 +285,11 @@ export const projects: Project[] = [
     hook: 'Commercial storefront I have built and maintained since 2021, including the product photography.',
     category: 'web',
     status: 'shipped',
-    period: 'Apr 2021 – Present',
+    startedAt: '2021-04',
+    endedAt: 'present',
     context: 'Commercial',
     overview:
-      'A live commercial website for a miniatures business. Alongside building the site I handle hosting, ongoing maintenance and the product photo editing — four years of keeping something real online rather than a project that ended at launch.',
+      'A live commercial website for a miniatures business. Alongside building the site I handle hosting, ongoing maintenance and the product photo editing — years of keeping something real online rather than a project that ended at launch.',
     highlights: [
       'Built and continuously maintained since April 2021.',
       'Hosting configuration and day-to-day site administration.',
@@ -286,6 +298,7 @@ export const projects: Project[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Hosting', 'Photoshop'],
     links: { live: 'https://starkiminiatures.com/' },
     privateSource: true,
+    image: '/shots/starki-miniatures.jpg',
   },
   {
     id: 'mrbeast-minigames',
@@ -293,7 +306,7 @@ export const projects: Project[] = [
     hook: 'Team UEFN map where I implemented the entire randomised event and minigame rotation in Verse.',
     category: 'gamedev',
     status: 'shipped',
-    period: '2024',
+    startedAt: '2024',
     overview:
       'A minigame island built by a team, with the whole gameplay layer written in Verse by me. The design goal was that no two rounds should play out the same way, which made randomisation the core of the script rather than a finishing touch.',
     highlights: [
@@ -311,7 +324,7 @@ export const projects: Project[] = [
     hook: 'Commissioned UEFN map with Verse scripting that works around engine-level state loss between rounds.',
     category: 'gamedev',
     status: 'shipped',
-    period: '2024',
+    startedAt: '2024',
     context: 'Commission',
     overview:
       'A paid UEFN commission covering both the environment and the scripting. The hardest part was not the game rules but UEFN itself: team configuration is not reliably preserved across rounds, so the script had to persist and restore it.',
@@ -327,6 +340,7 @@ export const projects: Project[] = [
   },
   {
     id: 'verse-scripts',
+    startedAt: '2024',
     title: 'Verse Script Collection',
     hook: 'Public collection of the Verse device scripts reused across my UEFN islands.',
     category: 'gamedev',
@@ -346,7 +360,8 @@ export const projects: Project[] = [
     hook: 'Sudoku built from scratch to learn modern React state management properly rather than by tutorial.',
     category: 'web',
     status: 'in-progress',
-    period: '2025 – Present',
+    startedAt: '2025',
+    endedAt: 'present',
     overview:
       'An ongoing project with a learning goal rather than a product goal: build a complete Sudoku game while working through React fundamentals, Redux Toolkit patterns and Tailwind from the ground up.',
     highlights: [
@@ -359,6 +374,7 @@ export const projects: Project[] = [
   },
   {
     id: 'spring-boot-api',
+    startedAt: '2025',
     title: 'Spring Boot REST API',
     hook: 'Java REST service built on Spring Boot and Maven.',
     category: 'systems',
@@ -375,6 +391,7 @@ export const projects: Project[] = [
   },
   {
     id: 'turtle-bridge',
+    startedAt: '2024',
     title: 'Turtle Bridge',
     hook: 'Swing arcade game written as a demonstration of clean OO architecture and a threaded game loop.',
     category: 'systems',
@@ -392,6 +409,7 @@ export const projects: Project[] = [
   },
   {
     id: 'performance-tester',
+    startedAt: '2025',
     title: 'Java Collections Performance Tester',
     hook: 'Configurable benchmark harness comparing Java collections across operations, data types and workloads.',
     category: 'systems',
@@ -410,6 +428,7 @@ export const projects: Project[] = [
   },
   {
     id: 'monkey-typer',
+    startedAt: '2023',
     title: 'Monkey Typer',
     hook: 'Typing game in C++ with SFML — full game loop, menus, persistence and a leaderboard.',
     category: 'systems',
@@ -430,7 +449,8 @@ export const projects: Project[] = [
     hook: 'Early commercial website — build, hosting configuration and maintenance.',
     category: 'web',
     status: 'archived',
-    period: 'Nov 2021 – Apr 2022',
+    startedAt: '2021-11',
+    endedAt: '2022-04',
     context: 'Commercial',
     overview:
       'A commercial website built and run during technical school. Plain HTML and CSS, but a real client, a real server and real maintenance — the first project of mine that someone else depended on.',
@@ -443,6 +463,7 @@ export const projects: Project[] = [
   },
   {
     id: 'azure-cloud-limit',
+    startedAt: '2023',
     title: 'Azure Automation & Cloud Limits',
     hook: 'PowerShell automation for provisioning and governing Azure resources.',
     category: 'systems',

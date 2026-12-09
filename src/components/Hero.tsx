@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { profile } from '../data/portfolio'
+import { Link } from '../router'
 import InteractiveGrid from './InteractiveGrid'
 import TechIcon from './TechIcon'
 
@@ -63,20 +64,20 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.38, ease }}
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
-          <a
-            href="#work"
+          <Link
+            to="/#work"
             className="group inline-flex items-center gap-2 rounded-md bg-bone-100 px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-white"
           >
             View work
             <ArrowDown size={15} className="transition-transform group-hover:translate-y-0.5" />
-          </a>
-          <a
-            href="#contact"
+          </Link>
+          <Link
+            to="/#contact"
             className="inline-flex items-center gap-2 rounded-md border border-white/12 bg-ink-950/40 px-5 py-2.5 text-sm font-medium text-bone-100 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-white/[0.05]"
           >
             Start a conversation
             <ArrowUpRight size={15} />
-          </a>
+          </Link>
         </motion.div>
 
         <motion.ul

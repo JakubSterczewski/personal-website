@@ -1,24 +1,22 @@
 import { useEffect, useState } from 'react'
 import { Github, Linkedin, Menu, X } from 'lucide-react'
 import { profile } from '../data/portfolio'
+import { Link } from '../router'
 
+/** Section anchors on the home route — reachable from a project page too. */
 const LINKS = [
-  { href: '#work', label: 'Work' },
-  { href: '#archive', label: 'Archive' },
-  { href: '#coursework', label: 'Coursework' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { to: '/#work', label: 'Work' },
+  { to: '/#archive', label: 'Archive' },
+  { to: '/#coursework', label: 'Coursework' },
+  { to: '/#about', label: 'About' },
+  { to: '/#contact', label: 'Contact' },
 ]
 
-/**
- * Brand mark. Replace the inline monogram with:
- *   <img src="/logo.svg" alt="" className="h-7 w-7" />
- * once you drop your logo into /public.
- */
+/** Brand mark — white logo from /public/logo.png. */
 function Logo() {
   return (
-    <span className="grid h-7 w-7 place-items-center rounded-md border border-white/12 bg-white/[0.04] font-mono text-[11px] font-medium text-bone-100">
-      JS
+    <span className="grid h-7 w-7 place-items-center rounded-md border border-white/12 bg-white/[0.04]">
+      <img src="/logo.png" alt="" className="h-[18px] w-[18px] object-contain" />
     </span>
   )
 }
@@ -41,20 +39,20 @@ export default function Nav() {
       }`}
     >
       <nav className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-6 md:px-10">
-        <a href="#top" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <Logo />
           <span className="text-sm font-medium tracking-tight text-bone-100">{profile.name}</span>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-1 md:flex">
           {LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
+            <Link
+              key={l.to}
+              to={l.to}
               className="rounded-md px-3 py-2 text-sm text-bone-500 transition-colors hover:text-bone-100"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -77,12 +75,12 @@ export default function Nav() {
           >
             <Linkedin size={17} />
           </a>
-          <a
-            href="#contact"
+          <Link
+            to="/#contact"
             className="hidden rounded-md border border-white/12 bg-white/[0.04] px-3.5 py-2 text-sm font-medium text-bone-100 transition-colors hover:border-white/20 hover:bg-white/[0.08] sm:block"
           >
             Get in touch
-          </a>
+          </Link>
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -96,14 +94,14 @@ export default function Nav() {
       {open && (
         <div className="border-t border-white/8 bg-ink-950/95 px-6 py-3 backdrop-blur-xl md:hidden">
           {LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
+            <Link
+              key={l.to}
+              to={l.to}
               onClick={() => setOpen(false)}
               className="block py-2.5 text-sm text-bone-300"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
       )}
