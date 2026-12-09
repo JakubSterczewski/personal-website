@@ -22,9 +22,11 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 export default function Hero() {
   return (
+    // Nearly a full viewport, so the first screen is the hero alone and the
+    // next section only peeks in under the fold.
     <section
       id="top"
-      className="relative overflow-hidden px-6 pt-36 pb-16 text-center md:px-10 md:pt-44 md:pb-20"
+      className="relative flex min-h-[86.5svh] flex-col justify-center overflow-hidden px-6 pt-24 pb-12 text-center md:px-10 md:pt-28 md:pb-14"
     >
       <InteractiveGrid />
 
@@ -44,7 +46,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.08, ease }}
-          className="mx-auto mt-6 max-w-5xl text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-bone-100 sm:text-6xl lg:text-7xl xl:text-[5rem]"
+          className="mx-auto mt-4 max-w-5xl text-[2.9rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-bone-100 sm:text-6xl lg:text-[4.75rem] xl:text-[5.6rem]"
         >
           {profile.headline}
         </motion.h1>
@@ -53,7 +55,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3, ease }}
-          className="mx-auto mt-7 max-w-3xl text-[15px] leading-relaxed text-bone-500 md:text-[17px]"
+          className="mx-auto mt-6 max-w-3xl text-[15px] leading-relaxed text-bone-500 md:text-[17px]"
         >
           {profile.intro}
         </motion.p>
@@ -62,7 +64,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.38, ease }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+          className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
           <Link
             to="/#work"
@@ -84,7 +86,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5, ease }}
-          className="mt-14 flex flex-wrap items-center justify-center gap-2"
+          className="mt-11 flex flex-wrap items-center justify-center gap-2"
         >
           {MARKS.map((m) => (
             <li
