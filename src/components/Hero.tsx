@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { profile } from '../data/portfolio'
 import { Link } from '../router'
 import InteractiveGrid from './InteractiveGrid'
@@ -21,6 +20,12 @@ const MARKS = [
 const ease = [0.22, 1, 0.36, 1] as const
 
 export default function Hero() {
+  // The accent word is coloured in place; if it ever stops matching the
+  // headline, the sentence still renders whole.
+  const parts = profile.headline.split(profile.headlineAccent)
+  const matched = parts.length === 2
+  const [before, after] = matched ? parts : [profile.headline, '']
+
   return (
     // Nearly a full viewport, so the first screen is the hero alone and the
     // next section only peeks in under the fold.
@@ -30,6 +35,12 @@ export default function Hero() {
     >
       <InteractiveGrid />
 
+      {/* Jade wash behind the headline — the same accent the cards carry. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[26rem] w-[46rem] max-w-[90vw] -translate-x-1/2 -translate-y-[60%] rounded-full bg-jade-500/10 blur-[110px]"
+      />
+
       <div className="relative mx-auto w-full max-w-7xl">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -37,7 +48,7 @@ export default function Hero() {
           transition={{ duration: 0.5, ease }}
           className="font-mono text-xs tracking-[0.2em] text-bone-600 uppercase"
         >
-          {profile.role} · {profile.location}
+          {profile.role} <span className="text-jade-500">·</span> {profile.location}
         </motion.p>
 
         {/* `text-balance` keeps the two lines roughly even instead of leaving
@@ -48,7 +59,9 @@ export default function Hero() {
           transition={{ duration: 0.65, delay: 0.08, ease }}
           className="mx-auto mt-4 max-w-5xl text-[2.9rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-bone-100 sm:text-6xl lg:text-[4.75rem] xl:text-[5.6rem]"
         >
-          {profile.headline}
+          {before}
+          {matched && <span className="text-jade-400">{profile.headlineAccent}</span>}
+          {after}
         </motion.h1>
 
         <motion.p
@@ -66,19 +79,19 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.38, ease }}
           className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
+          {/* No arrows here: both of these scroll down the page, and the labels
+              already say where to. */}
           <Link
             to="/#work"
-            className="group inline-flex items-center gap-2 rounded-md bg-bone-100 px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-white"
+            className="inline-flex items-center rounded-md bg-bone-100 px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:bg-white"
           >
             View work
-            <ArrowDown size={15} className="transition-transform group-hover:translate-y-0.5" />
           </Link>
           <Link
             to="/#contact"
-            className="inline-flex items-center gap-2 rounded-md border border-white/12 bg-ink-950/40 px-5 py-2.5 text-sm font-medium text-bone-100 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-white/[0.05]"
+            className="inline-flex items-center rounded-md border border-white/12 bg-ink-950/40 px-5 py-2.5 text-sm font-medium text-bone-100 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-white/[0.05]"
           >
             Start a conversation
-            <ArrowUpRight size={15} />
           </Link>
         </motion.div>
 

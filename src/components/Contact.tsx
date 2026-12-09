@@ -1,24 +1,98 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Check, Copy, Github, Linkedin, Loader2, Mail, Send } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Github,
+  Linkedin,
+  Loader2,
+  Mail,
+} from 'lucide-react'
 import { profile, WEB3FORMS_ACCESS_KEY } from '../data/portfolio'
 import { Section, SectionHeader } from './primitives'
 
-type Intent = 'hiring' | 'freelance'
 type State = 'idle' | 'sending' | 'sent' | 'error'
+type Errors = Partial<Record<'name' | 'email' | 'subject' | 'message', string>>
 
-const INTENTS: { key: Intent; label: string; hint: string }[] = [
-  {
-    key: 'hiring',
-    label: 'Hiring',
-    hint: 'Role, internship or team you are building — tell me what you are looking for.',
-  },
-  {
-    key: 'freelance',
-    label: 'Project enquiry',
-    hint: 'Website, mobile app or UEFN map — what you need built, and roughly when.',
-  },
-]
+/** Deliberately loose: one @, something either side, a dot in the domain. */
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function validate(data: FormData): Errors {
+  const value = (key: string) => String(data.get(key) ?? '').trim()
+  const errors: Errors = {}
+
+  if (!value('name')) errors.name = 'Tell me who you are.'
+
+  const email = value('email')
+  if (!email) errors.email = 'I need an address to reply to.'
+  else if (!EMAIL.test(email)) errors.email = 'That is not a valid email address.'
+
+  if (!value('subject')) errors.subject = 'One line on what this is about.'
+
+  const message = value('message')
+  if (!message) errors.message = 'The message is empty.'
+  else if (message.length < 10) errors.message = 'A sentence or two, please.'
+
+  return errors
+}
+
+/** One line under a field, in and out with the same easing as the rest. */
+function FieldError({ message }: { message?: string }) {
+  return (
+    <AnimatePresence initial={false}>
+      {message && (
+        <motion.p
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden text-[12px] text-red-400"
+        >
+          <span className="mt-1.5 block">{message}</span>
+        </motion.p>
+      )}
+    </AnimatePresence>
+  )
+}
+
+/** Outcome banner below the submit row. */
+function Notice({ tone, children }: { tone: 'ok' | 'bad' | 'muted'; children: React.ReactNode }) {
+  const skin =
+    tone === 'ok'
+      ? 'border-jade-500/30 bg-jade-500/8 text-bone-200'
+      : tone === 'bad'
+        ? 'border-red-500/30 bg-red-500/8 text-bone-200'
+        : 'border-white/8 bg-white/[0.02] text-bone-500'
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -6, height: 0 }}
+      animate={{ opacity: 1, y: 0, height: 'auto' }}
+      exit={{ opacity: 0, y: -6, height: 0 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="overflow-hidden"
+    >
+      <div
+        className={`mt-5 flex items-start gap-2.5 rounded-lg border px-4 py-3 text-[13px] leading-relaxed ${skin}`}
+      >
+        {children}
+      </div>
+    </motion.div>
+  )
+}
+
+/** Trailing arrow that marks a row as a link out, same move as elsewhere. */
+function OpensExternally() {
+  return (
+    <ArrowUpRight
+      size={14}
+      className="ml-auto shrink-0 text-bone-600 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-bone-100"
+    />
+  )
+}
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false)
@@ -48,21 +122,37 @@ function CopyEmail() {
 }
 
 export default function Contact() {
-  const [intent, setIntent] = useState<Intent>('hiring')
   const [state, setState] = useState<State>('idle')
+  const [errors, setErrors] = useState<Errors>({})
 
   const configured = !WEB3FORMS_ACCESS_KEY.startsWith('PASTE-')
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!configured) return
     const form = e.currentTarget
+    const data = new FormData(form)
+
+    // Nothing is cleared on a failure — the fields keep whatever was typed.
+    const found = validate(data)
+    setErrors(found)
+    if (Object.keys(found).length > 0) {
+      setState('idle')
+      form.querySelector<HTMLElement>(`[name="${Object.keys(found)[0]}"]`)?.focus()
+      return
+    }
+
+    // Without a key there is nowhere to post — say so rather than sit silent.
+    if (!configured) {
+      setState('error')
+      return
+    }
+
     setState('sending')
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new FormData(form),
+        body: data,
       })
       if (!res.ok) throw new Error(String(res.status))
       setState('sent')
@@ -72,8 +162,16 @@ export default function Contact() {
     }
   }
 
+  /** Clears a field's error as soon as it is edited, never adds one mid-typing. */
+  function clearError(key: keyof Errors) {
+    setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev))
+  }
+
   const field =
-    'w-full rounded-lg border border-white/8 bg-ink-900 px-3.5 py-2.5 text-[14px] text-bone-100 placeholder:text-bone-600 transition-colors focus:border-jade-600 focus:outline-none'
+    'w-full rounded-lg border bg-ink-900 px-3.5 py-2.5 text-[14px] text-bone-100 placeholder:text-bone-600 transition-colors focus:outline-none'
+  const fieldClass = (invalid?: string) =>
+    `${field} ${invalid ? 'border-red-500/70 focus:border-red-400' : 'border-white/8 focus:border-jade-600'}`
+  const labelClass = 'mb-2 block font-mono text-[11px] tracking-wide text-bone-600 uppercase'
 
   return (
     <Section
@@ -96,19 +194,21 @@ export default function Contact() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-3 rounded-lg border border-white/8 bg-ink-850 px-4 py-3.5 transition-colors hover:border-white/18"
+              className="group flex items-center gap-3 rounded-lg border border-white/8 bg-ink-850 px-4 py-3.5 transition-colors hover:border-white/18"
             >
               <Github size={15} className="shrink-0 text-bone-500" />
               <span className="font-mono text-[13px] text-bone-300">JakubSterczewski</span>
+              <OpensExternally />
             </a>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-3 rounded-lg border border-white/8 bg-ink-850 px-4 py-3.5 transition-colors hover:border-white/18"
+              className="group flex items-center gap-3 rounded-lg border border-white/8 bg-ink-850 px-4 py-3.5 transition-colors hover:border-white/18"
             >
               <Linkedin size={15} className="shrink-0 text-bone-500" />
               <span className="font-mono text-[13px] text-bone-300">in/jakubsterczewski</span>
+              <OpensExternally />
             </a>
           </div>
 
@@ -131,129 +231,128 @@ export default function Contact() {
         {/* Form */}
         <form
           onSubmit={onSubmit}
+          noValidate
           className="rounded-xl border border-white/8 bg-ink-850 p-6 sm:p-7"
         >
           {/* Web3Forms routes the submission to your inbox — no backend involved. */}
           <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-          <input
-            type="hidden"
-            name="subject"
-            value={
-              intent === 'hiring'
-                ? 'Portfolio — hiring enquiry'
-                : 'Portfolio — freelance project enquiry'
-            }
-          />
-          <input type="hidden" name="intent" value={intent} />
           {/* Honeypot: bots fill it, humans never see it. */}
           <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} />
 
-          <div className="flex gap-1 rounded-lg border border-white/8 bg-ink-900 p-1">
-            {INTENTS.map((o) => {
-              const active = intent === o.key
-              return (
-                <button
-                  key={o.key}
-                  type="button"
-                  onClick={() => setIntent(o.key)}
-                  className={`relative flex-1 rounded-md px-3 py-2 text-[13px] font-medium transition-colors ${
-                    active ? 'text-ink-950' : 'text-bone-500 hover:text-bone-100'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="intent-pill"
-                      className="absolute inset-0 rounded-md bg-bone-100"
-                      transition={{ type: 'spring', stiffness: 440, damping: 38 }}
-                    />
-                  )}
-                  <span className="relative">{o.label}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          <p className="mt-3 text-[12.5px] leading-relaxed text-bone-600">
-            {INTENTS.find((o) => o.key === intent)!.hint}
-          </p>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-2 block font-mono text-[11px] tracking-wide text-bone-600 uppercase">
-                Name
-              </span>
+              <span className={labelClass}>Name</span>
               <input
                 name="name"
-                required
                 autoComplete="name"
-                className={field}
+                aria-invalid={Boolean(errors.name)}
+                onChange={() => clearError('name')}
+                className={fieldClass(errors.name)}
                 placeholder="Your name"
               />
+              <FieldError message={errors.name} />
             </label>
             <label className="block">
-              <span className="mb-2 block font-mono text-[11px] tracking-wide text-bone-600 uppercase">
-                Email
-              </span>
+              <span className={labelClass}>Email</span>
               <input
                 name="email"
                 type="email"
-                required
                 autoComplete="email"
-                className={field}
+                aria-invalid={Boolean(errors.email)}
+                onChange={() => clearError('email')}
+                className={fieldClass(errors.email)}
                 placeholder="you@company.com"
               />
+              <FieldError message={errors.email} />
             </label>
           </div>
 
           <label className="mt-4 block">
-            <span className="mb-2 block font-mono text-[11px] tracking-wide text-bone-600 uppercase">
-              Message
-            </span>
-            <textarea
-              name="message"
-              required
-              rows={5}
-              className={`${field} resize-y`}
-              placeholder={
-                intent === 'hiring'
-                  ? 'The role, the team, and what you need from the person filling it.'
-                  : 'What you want built, the rough scope, and your timeline.'
-              }
+            <span className={labelClass}>Subject</span>
+            <input
+              name="subject"
+              aria-invalid={Boolean(errors.subject)}
+              onChange={() => clearError('subject')}
+              className={fieldClass(errors.subject)}
+              placeholder="What this is about"
             />
+            <FieldError message={errors.subject} />
           </label>
 
-          <button
-            type="submit"
-            disabled={state === 'sending' || state === 'sent' || !configured}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-bone-100 px-5 py-3 text-[14px] font-medium text-ink-950 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
-          >
-            {state === 'sending' && <Loader2 size={15} className="animate-spin" />}
-            {state === 'sent' && <Check size={15} />}
-            {(state === 'idle' || state === 'error') && <Send size={15} />}
-            {state === 'sending' ? 'Sending…' : state === 'sent' ? 'Message sent' : 'Send message'}
-          </button>
+          <label className="mt-4 block">
+            <span className={labelClass}>Message</span>
+            <textarea
+              name="message"
+              rows={5}
+              aria-invalid={Boolean(errors.message)}
+              onChange={() => clearError('message')}
+              className={`${fieldClass(errors.message)} resize-y`}
+              placeholder="The role, the project, or whatever brought you here."
+            />
+            <FieldError message={errors.message} />
+          </label>
 
-          {!configured && (
-            <p className="mt-4 font-mono text-[11.5px] leading-relaxed text-bone-600">
-              Set WEB3FORMS_ACCESS_KEY in src/data/portfolio.ts to activate this form. Until then,
-              use the email above.
-            </p>
-          )}
-          {state === 'sent' && (
-            <p className="mt-4 text-[13px] text-jade-400">Thanks — I'll get back to you shortly.</p>
-          )}
-          {state === 'error' && (
-            <p className="mt-4 text-[13px] text-bone-300">
-              Something went wrong. Please email me directly at{' '}
-              <a
-                className="underline decoration-white/25 underline-offset-2"
-                href={`mailto:${profile.email}`}
-              >
-                {profile.email}
-              </a>
-              .
-            </p>
-          )}
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              type="submit"
+              disabled={state === 'sending'}
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-bone-100 px-5 py-3 text-[14px] font-medium text-ink-950 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
+            >
+              {state === 'sending' ? (
+                <>
+                  <Loader2 size={15} className="animate-spin" />
+                  Sending…
+                </>
+              ) : (
+                <>
+                  Send message
+                  <ArrowRight
+                    size={15}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5"
+                  />
+                </>
+              )}
+            </button>
+
+            <p className="font-mono text-[11.5px] text-bone-600">Usually replies within 24 hours</p>
+          </div>
+
+          <AnimatePresence initial={false}>
+            {state === 'sent' && (
+              <Notice key="sent" tone="ok">
+                <Check size={15} className="mt-px shrink-0 text-jade-400" />
+                <span>
+                  Message sent — thanks. I'll reply to the address you gave, usually within a day.
+                </span>
+              </Notice>
+            )}
+
+            {state === 'error' && (
+              <Notice key="error" tone="bad">
+                <AlertCircle size={15} className="mt-px shrink-0 text-red-400" />
+                <span>
+                  Sending failed, and nothing you typed was lost. Try again, or email me at{' '}
+                  <a
+                    className="underline decoration-white/25 underline-offset-2"
+                    href={`mailto:${profile.email}`}
+                  >
+                    {profile.email}
+                  </a>
+                  .
+                </span>
+              </Notice>
+            )}
+
+            {!configured && state === 'idle' && (
+              <Notice key="unconfigured" tone="muted">
+                <AlertCircle size={15} className="mt-px shrink-0 text-bone-600" />
+                <span>
+                  Set WEB3FORMS_ACCESS_KEY in src/data/portfolio.ts to activate this form. Until
+                  then, use the email above.
+                </span>
+              </Notice>
+            )}
+          </AnimatePresence>
         </form>
       </div>
     </Section>

@@ -51,6 +51,11 @@ export interface Project {
   privateSource?: boolean
   /** Path under /public, or a YouTube id that doubles as the still frame. */
   image?: string
+  /**
+   * Stills for the project page, shown under the video (or on their own when
+   * there is no video). Paths under /public.
+   */
+  gallery?: string[]
   /** Wide ASCII architecture sketch, shown in the modal when there is no demo. */
   diagram?: string[]
   /**
@@ -191,6 +196,11 @@ export const projects: Project[] = [
     links: { youtube: 'https://www.youtube.com/watch?v=qVXCRP3UDl8' },
     privateSource: true,
     image: '/thumbs/qVXCRP3UDl8.jpg',
+    gallery: [
+      '/shots/country-hide-and-seek-1.jpg',
+      '/shots/country-hide-and-seek-2.jpg',
+      '/shots/country-hide-and-seek-3.jpg',
+    ],
   },
 
   /* ---------------------------- Archive ---------------------------- */
@@ -564,6 +574,8 @@ export const profile = {
   cv: '/cv/JakubSterczewskiCV.pdf',
   /** One sentence. It wraps on its own — do not hand-break it into lines. */
   headline: 'Web, mobile and interactive systems.',
+  /** Word inside the headline that carries the accent colour. */
+  headlineAccent: 'interactive',
   intro:
     'I build full-stack products — React and React Native front ends, Next.js services with queues and Postgres behind them, and interactive game systems in UEFN and Verse. I design the interfaces in Figma before I write them, and I run what I ship on my own infrastructure.',
 }

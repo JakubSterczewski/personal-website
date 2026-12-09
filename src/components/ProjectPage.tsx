@@ -1,17 +1,13 @@
-import { ArrowLeft, ArrowRight, Lock } from 'lucide-react'
-import { CATEGORY_LABEL, projects, type Project } from '../data/portfolio'
-import { formatDuration, formatPeriod } from '../lib/period'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, X } from 'lucide-react'
+import { projects, type Project } from '../data/portfolio'
+import { formatPeriod } from '../lib/period'
 import { Link, useDocumentMeta } from '../router'
 import { availability, youtubeId } from './links'
 import ProjectMedia from './ProjectMedia'
 import { Tag } from './primitives'
 import TechIcon from './TechIcon'
-
-const STATUS_LABEL: Record<NonNullable<Project['status']>, string> = {
-  shipped: 'Shipped',
-  'in-progress': 'In progress',
-  archived: 'Archived',
-}
 
 function Panel({
   title,
@@ -32,12 +28,103 @@ function Panel({
   )
 }
 
-function FactRow({ label, value }: { label: string; value: React.ReactNode }) {
+/**
+ * Full-size view of one gallery still. Closes on Escape, on the backdrop and
+ * on the button; arrow keys step through the rest of the gallery.
+ */
+function Lightbox({
+  images,
+  index,
+  title,
+  onClose,
+  onStep,
+}: {
+  images: string[]
+  index: number
+  title: string
+  onClose: () => void
+  onStep: (delta: number) => void
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') onStep(1)
+      if (e.key === 'ArrowLeft') onStep(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    // The page behind must not scroll while the overlay is up.
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflow
+    }
+  }, [onClose, onStep])
+
+  // No backdrop blur here: blurring a full-screen layer over a playing video
+  // iframe is what made opening a shot stutter.
   return (
-    <div className="flex items-baseline justify-between gap-6 border-b border-white/6 py-2.5 last:border-0 last:pb-0 first:pt-0">
-      <dt className="shrink-0 text-[13px] text-bone-600">{label}</dt>
-      <dd className="text-right text-[13px] text-bone-300">{value}</dd>
-    </div>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18 }}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} — screenshot ${index + 1} of ${images.length}`}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/96 p-3 sm:p-6"
+    >
+      <button
+        onClick={onClose}
+        aria-label="Close"
+        className="absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-ink-900/80 text-bone-300 transition-colors hover:border-white/25 hover:text-bone-100"
+      >
+        <X size={18} />
+      </button>
+
+      {images.length > 1 && (
+        <>
+          <button
+            onClick={(e) => {
+              e.stopPropagation()
+              onStep(-1)
+            }}
+            aria-label="Previous screenshot"
+            className="absolute left-3 grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-ink-900/80 text-bone-300 transition-colors hover:border-white/25 hover:text-bone-100 sm:left-6"
+          >
+            <ArrowLeft size={18} />
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation()
+              onStep(1)
+            }}
+            aria-label="Next screenshot"
+            className="absolute right-3 grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-ink-900/80 text-bone-300 transition-colors hover:border-white/25 hover:text-bone-100 sm:right-6"
+          >
+            <ArrowRight size={18} />
+          </button>
+        </>
+      )}
+
+      <motion.img
+        key={images[index]}
+        src={images[index]}
+        alt={`${title} screenshot`}
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        onClick={(e) => e.stopPropagation()}
+        className="max-h-[92vh] max-w-[94vw] rounded-xl border border-white/10 object-contain"
+      />
+
+      {images.length > 1 && (
+        <span className="absolute bottom-5 font-mono text-[11px] text-bone-500">
+          {index + 1} / {images.length}
+        </span>
+      )}
+    </motion.div>
   )
 }
 
@@ -47,9 +134,13 @@ export default function ProjectPage({ project }: { project: Project }) {
     `${project.hook} Built with ${project.stack.slice(0, 4).join(', ')}.`,
   )
 
+  const [openShot, setOpenShot] = useState<number | null>(null)
+
   const video = project.links.youtube ? youtubeId(project.links.youtube) : null
-  const hasMedia = Boolean(video || project.image || project.diagram)
-  const duration = formatDuration(project)
+  const gallery = project.gallery ?? []
+  // With no video the lead image carries the page, so it is not repeated below.
+  const lead = !video && project.image ? project.image : null
+  const hasMedia = Boolean(video || lead || project.diagram)
   const links = availability(project).filter((l) => l.href)
 
   // Previous / next in the order they appear on the home page.
@@ -70,127 +161,137 @@ export default function ProjectPage({ project }: { project: Project }) {
 
         {/* Header */}
         <header className="mt-8 max-w-4xl">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="font-mono text-[11px] tracking-[0.16em] text-bone-600 uppercase">
-              {CATEGORY_LABEL[project.category]}
-            </span>
-            <span className="font-mono text-[11px] text-bone-600">· {formatPeriod(project)}</span>
-            {project.context && (
-              <span className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] tracking-wide text-bone-500 uppercase">
-                {project.context}
-              </span>
-            )}
-            {project.status === 'in-progress' && (
-              <span className="font-mono text-[11px] text-jade-400">In progress</span>
-            )}
-          </div>
-
-          <h1 className="mt-4 text-[2.1rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-bone-100 sm:text-5xl">
+          <h1 className="text-[2.1rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-bone-100 sm:text-5xl">
             {project.title}
           </h1>
           <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-bone-300">{project.hook}</p>
+
+          {/* When it started, and whether it is still running. */}
+          <p className="mt-4 font-mono text-[12px] text-bone-600">{formatPeriod(project)}</p>
         </header>
+
+        {/* Bare chips — each one already carries its own border, so a card
+            around them would be a box inside a box. */}
+        <div className="mt-6 flex flex-wrap gap-1.5">
+          {project.stack.map((s) => (
+            <Tag key={s} name={s} />
+          ))}
+        </div>
+
+        {/* The links sit here, where people look for them, rather than at the
+            bottom of the page. */}
+        {(links.length > 0 || project.privateSource) && (
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            {links.map(({ key, label, icon: Icon, href }) => (
+              <a
+                key={key}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[13.5px] font-medium text-bone-100 transition-colors hover:border-white/22 hover:bg-white/[0.08]"
+              >
+                <Icon size={14} className="text-jade-400" />
+                {label}
+                <ArrowUpRight
+                  size={13}
+                  className="text-bone-600 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-bone-100"
+                />
+              </a>
+            ))}
+            {!project.links.github && project.privateSource && (
+              <span className="inline-flex items-center gap-2 rounded-lg border border-dashed border-white/10 px-3.5 py-2 font-mono text-[12px] text-bone-600">
+                <Lock size={13} />
+                {project.context === 'Commission' || project.context === 'Commercial'
+                  ? "Client's source"
+                  : 'Private source'}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Media — omitted entirely when there is nothing real to show, rather
             than reserving a large empty band for a placeholder. */}
         {hasMedia && (
-        <div className="mt-10 overflow-hidden rounded-xl border border-white/8">
-          {video ? (
-            <div className="aspect-video w-full bg-black">
-              <iframe
-                className="h-full w-full"
-                src={`https://www.youtube-nocookie.com/embed/${video}?rel=0`}
-                title={`${project.title} — demo`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
+          <div className="mt-10 overflow-hidden rounded-xl border border-white/8">
+            {video ? (
+              <div className="aspect-video w-full bg-black">
+                <iframe
+                  className="h-full w-full"
+                  src={`https://www.youtube-nocookie.com/embed/${video}?rel=0`}
+                  title={`${project.title} — demo`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            ) : lead ? (
+              <img
+                src={lead}
+                alt={`${project.title} screenshot`}
+                className="aspect-video w-full object-cover"
               />
-            </div>
-          ) : (
-            // A diagram needs only as much room as it occupies; an aspect
-            // ratio would leave a large empty band around it.
-            <ProjectMedia project={project} variant="wide" className="h-56 w-full sm:h-72" />
-          )}
-        </div>
+            ) : (
+              // A diagram needs only as much room as it occupies; an aspect
+              // ratio would leave a large empty band around it.
+              <ProjectMedia project={project} variant="wide" className="h-56 w-full sm:h-72" />
+            )}
+          </div>
         )}
 
-        {/* Body */}
-        <div className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-6">
-          <div className="grid content-start gap-5">
-            <Panel title="Overview">
-              <p className="text-[15px] leading-relaxed text-bone-300">{project.overview}</p>
-            </Panel>
-
-            <Panel title="Engineering notes">
-              <ul className="space-y-4">
-                {project.highlights.map((h) => (
-                  <li key={h} className="flex gap-3 text-[14.5px] leading-relaxed text-bone-500">
-                    <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-jade-500" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-          </div>
-
-          <aside className="grid content-start gap-5">
-            <Panel title="At a glance">
-              <dl>
-                <FactRow label="Timeline" value={formatPeriod(project)} />
-                {duration && <FactRow label="Duration" value={duration} />}
-                {project.status && (
-                  <FactRow label="Status" value={STATUS_LABEL[project.status]} />
-                )}
-                <FactRow label="Category" value={CATEGORY_LABEL[project.category]} />
-                {project.facts?.map((f) => (
-                  <FactRow key={f.label} label={f.label} value={f.value} />
-                ))}
-                <FactRow
-                  label="Source"
-                  value={
-                    project.links.github ? (
-                      'Public on GitHub'
-                    ) : project.privateSource ? (
-                      <span className="inline-flex items-center gap-1.5 text-bone-500">
-                        <Lock size={11} />
-                        {project.context === 'Commission' || project.context === 'Commercial'
-                          ? "Client's"
-                          : 'Private'}
-                      </span>
-                    ) : (
-                      '—'
-                    )
-                  }
+        {/* Stills — alongside a video, or instead of one. */}
+        {gallery.length > 0 && (
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {gallery.map((src, i) => (
+              <button
+                key={src}
+                onClick={() => setOpenShot(i)}
+                aria-label={`Open screenshot ${i + 1}`}
+                className="group block overflow-hidden rounded-xl border border-white/8 bg-ink-900 transition-colors hover:border-white/18"
+              >
+                <img
+                  src={src}
+                  alt={`${project.title} screenshot`}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-              </dl>
-            </Panel>
+              </button>
+            ))}
+          </div>
+        )}
 
-            <Panel title="Stack">
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((s) => (
-                  <Tag key={s} name={s} />
-                ))}
-              </div>
-            </Panel>
+        <AnimatePresence>
+          {openShot !== null && (
+            <Lightbox
+              images={gallery}
+              index={openShot}
+              title={project.title}
+              onClose={() => setOpenShot(null)}
+              onStep={(delta) =>
+                setOpenShot((current) =>
+                  current === null ? current : (current + delta + gallery.length) % gallery.length,
+                )
+              }
+            />
+          )}
+        </AnimatePresence>
 
-            {links.length > 0 && (
-              <Panel title="Links">
-                <div className="grid gap-2">
-                  {links.map(({ key, label, icon: Icon, href }) => (
-                    <a
-                      key={key}
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-[13.5px] font-medium text-bone-100 transition-colors hover:border-white/22 hover:bg-white/[0.08]"
-                    >
-                      <Icon size={14} className="text-jade-400" />
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              </Panel>
-            )}
-          </aside>
+        {/* Body — full width, so a future write-up can bring its own diagrams
+            and tables without fighting a sidebar for room. */}
+        <div className="mt-12 grid gap-5">
+          <p className="max-w-4xl text-[15.5px] leading-relaxed text-bone-500">
+            {project.overview}
+          </p>
+
+          <Panel title="Engineering notes">
+            <ul className="space-y-4">
+              {project.highlights.map((h) => (
+                <li key={h} className="flex gap-3 text-[14.5px] leading-relaxed text-bone-500">
+                  <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-jade-500" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </Panel>
         </div>
 
         {/* Prev / next */}
