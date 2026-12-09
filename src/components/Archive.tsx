@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Github } from 'lucide-react'
 import { CATEGORY_LABEL, projects, type Category, type Project } from '../data/portfolio'
@@ -175,27 +175,6 @@ export default function Archive() {
   const current = Math.min(page, pages)
   const visible = shown.slice((current - 1) * PER_PAGE, current * PER_PAGE)
 
-  /**
-   * Height of a full page of cards. A short last page keeps it, so the pager
-   * and everything below it stay exactly where they were when you clicked.
-   */
-  const gridRef = useRef<HTMLDivElement>(null)
-  const [fullHeight, setFullHeight] = useState<number>()
-
-  useLayoutEffect(() => {
-    if (visible.length === PER_PAGE && gridRef.current) {
-      setFullHeight(gridRef.current.offsetHeight)
-    }
-  }, [visible.length, filter])
-
-  useEffect(() => {
-    // Column count and card heights change with the viewport; drop the lock and
-    // let the next full page measure itself again.
-    const onResize = () => setFullHeight(undefined)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-
   function pick(next: Filter) {
     setSwapped(true)
     setFilter(next)
@@ -251,18 +230,21 @@ export default function Archive() {
         })}
       </div>
 
-      {/* The reserved height lives on the wrapper, not the grid — a short last
-          page leaves empty space below instead of stretching its rows. */}
-      <div style={pages > 1 ? { minHeight: fullHeight } : undefined}>
-        <div ref={gridRef} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((p, i) => (
-            <ArchiveRow key={p.id} project={p} reveal={!swapped} index={i} />
-          ))}
-        </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((p, i) => (
+          <ArchiveRow key={p.id} project={p} reveal={!swapped} index={i} />
+        ))}
       </div>
 
       {pages > 1 && (
-        <nav aria-label="Archive pages" className="mt-10 flex items-center justify-center gap-1.5">
+        // `layout` slides the pager up to meet a short last page instead of
+        // teleporting; the cards themselves never move.
+        <motion.nav
+          layout
+          transition={{ duration: 0.25, ease: EASE }}
+          aria-label="Archive pages"
+          className="mt-10 flex items-center justify-center gap-1.5"
+        >
           <PageButton
             onClick={() => goTo(current - 1)}
             disabled={current === 1}
@@ -293,7 +275,7 @@ export default function Archive() {
           >
             <ChevronRight size={15} />
           </PageButton>
-        </nav>
+        </motion.nav>
       )}
     </Section>
   )
