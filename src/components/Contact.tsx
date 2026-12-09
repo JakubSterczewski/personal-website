@@ -78,7 +78,7 @@ export default function Contact() {
   return (
     <Section id="contact" className="border-t border-white/8">
       <SectionHeader
-        index="05 — Contact"
+        index="04 — Contact"
         title="Let's talk"
         lead="I am open to engineering roles and to freelance web, mobile and UEFN work. Either way, the fastest route is the form or a direct email."
       />

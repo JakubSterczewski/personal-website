@@ -12,7 +12,7 @@ export default function Coursework() {
   return (
     <Section id="coursework" className="border-t border-white/8">
       <SectionHeader
-        index="03 — Coursework"
+        index="02 — Coursework"
         title="University repositories"
         lead="Course assignments from my Computer Science degree at PJATK, each in its own public repository. Short exercises rather than products — included so the record is complete."
       />

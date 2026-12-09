@@ -7,32 +7,41 @@ export function Section({
   id,
   children,
   className = '',
+  padding = 'py-24 lg:py-32',
 }: {
   id?: string
   children: ReactNode
   className?: string
+  /** Vertical rhythm override — the section right under the hero sits tighter. */
+  padding?: string
 }) {
   return (
-    <section id={id} className={`scroll-mt-20 px-6 py-24 md:px-10 lg:py-32 ${className}`}>
+    <section id={id} className={`scroll-mt-20 px-6 md:px-10 ${padding} ${className}`}>
       <div className="mx-auto w-full max-w-7xl">{children}</div>
     </section>
   )
 }
 
-/** Eyebrow + heading + optional lead paragraph. */
+/** Optional eyebrow + heading + optional lead paragraph. */
 export function SectionHeader({
   index,
   title,
   lead,
 }: {
-  index: string
+  index?: string
   title: string
   lead?: string
 }) {
   return (
     <header className="mb-12 max-w-2xl">
-      <span className="font-mono text-xs tracking-[0.2em] text-jade-500 uppercase">{index}</span>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-bone-100 md:text-4xl">
+      {index && (
+        <span className="font-mono text-xs tracking-[0.2em] text-jade-500 uppercase">{index}</span>
+      )}
+      <h2
+        className={`text-3xl font-semibold tracking-tight text-bone-100 md:text-4xl ${
+          index ? 'mt-3' : ''
+        }`}
+      >
         {title}
       </h2>
       {lead && <p className="mt-4 text-[15px] leading-relaxed text-bone-500">{lead}</p>}

@@ -1,15 +1,14 @@
 import { ArrowUpRight } from 'lucide-react'
-import { CATEGORY_LABEL, projects, type Project } from '../data/portfolio'
-import { formatPeriodShort } from '../lib/period'
+import { projects, type Project } from '../data/portfolio'
 import { Link } from '../router'
-import { Reveal, Section, SectionHeader, Tag } from './primitives'
+import { Reveal, Section, SectionHeader } from './primitives'
 import ProjectMedia from './ProjectMedia'
-import { AvailabilityButtons } from './links'
 
 /**
- * Featured card: copy on the left, the project's own visual bleeding off the
- * right edge. The card is a link to the project page; the buttons inside it
- * jump straight to the demo or the repo instead.
+ * Featured card: title, hook and stack on the left; the project's own visual
+ * framed on the right, bleeding off the card's right edge so it reads as part
+ * of the card rather than a backdrop. The whole card is one link — a single
+ * "View project" affordance instead of a row of competing buttons.
  */
 function FeaturedCard({ project }: { project: Project }) {
   return (
@@ -18,51 +17,39 @@ function FeaturedCard({ project }: { project: Project }) {
       aria-label={project.title}
       className="group relative flex h-full w-full overflow-hidden rounded-xl border border-white/8 bg-ink-850 transition-colors duration-300 hover:border-white/18"
     >
-      <div className="flex min-w-0 flex-1 flex-col p-6">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-mono text-[11px] tracking-[0.16em] text-bone-600 uppercase">
-            {CATEGORY_LABEL[project.category]}
-          </span>
-          <span className="font-mono text-[11px] text-bone-600">
-            · {formatPeriodShort(project)}
-          </span>
-          {project.status === 'in-progress' && (
-            <span className="font-mono text-[11px] text-jade-400">In progress</span>
-          )}
-        </div>
+      {/* Faint jade wash that lifts the visual on hover. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_90%_at_85%_50%,rgba(52,211,153,0.08),transparent_65%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      />
 
-        <h3 className="mt-3 flex items-start gap-1.5 text-xl font-semibold tracking-tight text-bone-100">
+      <div className="relative flex min-w-0 flex-1 flex-col p-6 md:p-7">
+        <h3 className="text-xl font-semibold tracking-tight text-bone-100 md:text-[1.4rem]">
           {project.title}
-          <ArrowUpRight
-            size={17}
-            className="mt-1 shrink-0 text-bone-600 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-jade-400"
-          />
         </h3>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-bone-500">{project.hook}</p>
+        <p className="mt-3 text-sm leading-relaxed text-bone-500">{project.hook}</p>
 
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.stack.slice(0, 4).map((s) => (
-            <Tag key={s} name={s} />
-          ))}
-          {project.stack.length > 4 && (
-            <span className="self-center font-mono text-[11px] text-bone-600">
-              +{project.stack.length - 4}
-            </span>
-          )}
-        </div>
+        <p className="mt-5 font-mono text-[11.5px] leading-relaxed tracking-tight text-bone-600">
+          {project.stack.slice(0, 5).join(' · ')}
+        </p>
 
-        <div className="mt-auto pt-6">
-          <AvailabilityButtons project={project} />
+        <div className="mt-auto pt-8">
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-bone-300 transition-colors group-hover:text-jade-400">
+            View project
+            <ArrowUpRight
+              size={15}
+              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </span>
         </div>
       </div>
 
       {/* Visual rail — hidden on narrow cards where it would squeeze the copy. */}
-      <div className="relative hidden w-[38%] shrink-0 overflow-hidden sm:block">
-        <div className="absolute inset-0">
+      <div className="relative hidden w-[40%] shrink-0 sm:block">
+        <div className="absolute inset-y-6 right-[-3.5rem] left-0 overflow-hidden rounded-lg border border-white/10 bg-ink-900 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out group-hover:scale-[1.02]">
           <ProjectMedia project={project} className="h-full w-full" />
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-ink-850 to-transparent" />
       </div>
     </Link>
   )
@@ -72,9 +59,8 @@ export default function Work() {
   const featured = projects.filter((p) => p.featured)
 
   return (
-    <Section id="work">
+    <Section id="work" padding="pt-8 pb-24 lg:pt-12 lg:pb-32">
       <SectionHeader
-        index="01 — Selected work"
         title="Things I built and still run"
         lead="Four projects that carry the most engineering weight: a distributed video pipeline, a rules engine, a mobile product with its own backend, and a multiplayer game system."
       />

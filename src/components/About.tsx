@@ -28,7 +28,7 @@ export default function About() {
   return (
     <Section id="about" className="border-t border-white/8">
       <SectionHeader
-        index="04 — Background"
+        index="03 — Background"
         title="Skills, education and certifications"
         lead="No percentage bars. What I use regularly, where I studied, and what I have formally certified."
       />

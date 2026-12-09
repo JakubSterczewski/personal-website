@@ -75,7 +75,7 @@ export default function Archive() {
   return (
     <Section id="archive" className="border-t border-white/8">
       <SectionHeader
-        index="02 — Archive"
+        index="01 — Archive"
         title="Everything else"
         lead="Commissions, side projects, experiments and older work. Smaller in scope than the four above, kept here in full rather than quietly deleted."
       />

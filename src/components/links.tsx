@@ -44,42 +44,6 @@ export function AvailabilityRow({ project }: { project: Project }) {
   )
 }
 
-/**
- * Link buttons for a card. Real anchors, so a recruiter can jump straight to
- * the demo or the repo without opening the modal first — the click is stopped
- * from bubbling up to the card.
- */
-export function AvailabilityButtons({ project }: { project: Project }) {
-  const items = availability(project)
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      {items.map(({ key, label, icon: Icon, href }) =>
-        href ? (
-          <a
-            key={key}
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[11px] text-bone-300 transition-colors hover:border-white/22 hover:bg-white/[0.08] hover:text-bone-100"
-          >
-            <Icon size={12} className="text-jade-400" />
-            {label}
-          </a>
-        ) : (
-          <span
-            key={key}
-            className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-white/10 px-2.5 py-1.5 font-mono text-[11px] text-bone-600"
-          >
-            <Icon size={12} />
-            {label}
-          </span>
-        ),
-      )}
-    </div>
-  )
-}
-
 /** Extracts the 11-character video id from any YouTube URL form. */
 export function youtubeId(url: string): string | null {
   const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)
