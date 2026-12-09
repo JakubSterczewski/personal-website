@@ -17,12 +17,6 @@ function FeaturedCard({ project }: { project: Project }) {
       aria-label={project.title}
       className="group relative flex h-full w-full overflow-hidden rounded-xl border border-white/8 bg-ink-850 transition-colors duration-300 hover:border-white/18"
     >
-      {/* Standing jade wash behind the visual — identical on every card. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_90%_at_85%_50%,rgba(52,211,153,0.14),transparent_62%)]"
-      />
-
       <div className="relative flex min-w-0 flex-1 flex-col p-6 md:p-7">
         <h3 className="text-xl font-semibold tracking-tight text-bone-100 md:text-[1.4rem]">
           {project.title}
@@ -47,6 +41,11 @@ function FeaturedCard({ project }: { project: Project }) {
 
       {/* Visual rail — hidden on narrow cards where it would squeeze the copy. */}
       <div className="relative hidden w-[40%] shrink-0 sm:block">
+        {/* Jade glow sitting directly under the frame, bleeding out from its edges. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-2 right-[-3.5rem] left-[-1rem] rounded-[2rem] bg-jade-500/25 blur-[46px]"
+        />
         <div className="absolute inset-y-6 right-[-3.5rem] left-0 overflow-hidden rounded-lg border border-white/10 bg-ink-900 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out group-hover:scale-[1.02]">
           <ProjectMedia project={project} className="h-full w-full" />
         </div>
