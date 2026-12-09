@@ -20,6 +20,9 @@ export default function ProjectMedia({
   className?: string
 }) {
   if (project.image) {
+    // On a card the frame is cropped by the card's right edge, so the shot is
+    // anchored left — the whole left side of the screen stays visible.
+    const anchor = variant === 'rail' ? 'object-left origin-left' : 'object-center'
     return (
       <div className={`relative overflow-hidden bg-ink-900 ${className}`}>
         <img
@@ -27,7 +30,7 @@ export default function ProjectMedia({
           alt=""
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${anchor}`}
         />
       </div>
     )

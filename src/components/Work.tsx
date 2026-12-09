@@ -17,10 +17,10 @@ function FeaturedCard({ project }: { project: Project }) {
       aria-label={project.title}
       className="group relative flex h-full w-full overflow-hidden rounded-xl border border-white/8 bg-ink-850 transition-colors duration-300 hover:border-white/18"
     >
-      {/* Faint jade wash that lifts the visual on hover. */}
+      {/* Standing jade wash behind the visual — identical on every card. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_90%_at_85%_50%,rgba(52,211,153,0.08),transparent_65%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_90%_at_85%_50%,rgba(52,211,153,0.14),transparent_62%)]"
       />
 
       <div className="relative flex min-w-0 flex-1 flex-col p-6 md:p-7">
