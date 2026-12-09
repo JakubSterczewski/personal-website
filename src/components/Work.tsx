@@ -41,10 +41,10 @@ function FeaturedCard({ project }: { project: Project }) {
 
       {/* Visual rail — hidden on narrow cards where it would squeeze the copy. */}
       <div className="relative hidden w-[40%] shrink-0 sm:block">
-        {/* Jade glow sitting directly under the frame, bleeding out from its edges. */}
+        {/* Small jade disc behind the frame — an underline, not a spotlight. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-2 right-[-3.5rem] left-[-1rem] rounded-[2rem] bg-jade-500/25 blur-[46px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-jade-500/14 blur-[48px]"
         />
         <div className="absolute inset-y-6 right-[-3.5rem] left-0 overflow-hidden rounded-lg border border-white/10 bg-ink-900 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out group-hover:scale-[1.02]">
           <ProjectMedia project={project} className="h-full w-full" />
