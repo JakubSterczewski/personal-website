@@ -12,7 +12,7 @@ import {
   Mail,
 } from 'lucide-react'
 import { profile, WEB3FORMS_ACCESS_KEY } from '../data/portfolio'
-import { Section, SectionHeader } from './primitives'
+import { Reveal, Section, SectionHeader } from './primitives'
 
 type State = 'idle' | 'sending' | 'sent' | 'error'
 type Errors = Partial<Record<'name' | 'email' | 'subject' | 'message', string>>
@@ -186,7 +186,7 @@ export default function Contact() {
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
         {/* Direct channels */}
-        <div>
+        <Reveal>
           <CopyEmail />
 
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -226,14 +226,15 @@ export default function Contact() {
               <dd className="text-right text-bone-300">Employment · Freelance</dd>
             </div>
           </dl>
-        </div>
+        </Reveal>
 
-        {/* Form */}
-        <form
-          onSubmit={onSubmit}
-          noValidate
-          className="rounded-xl border border-white/8 bg-ink-850 p-6 sm:p-7"
-        >
+        {/* Form — one block, so no field moves under a cursor already on it. */}
+        <Reveal delay={0.08}>
+          <form
+            onSubmit={onSubmit}
+            noValidate
+            className="rounded-xl border border-white/8 bg-ink-850 p-6 sm:p-7"
+          >
           {/* Web3Forms routes the submission to your inbox — no backend involved. */}
           <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
           {/* Honeypot: bots fill it, humans never see it. */}
@@ -352,8 +353,9 @@ export default function Contact() {
                 </span>
               </Notice>
             )}
-          </AnimatePresence>
-        </form>
+            </AnimatePresence>
+          </form>
+        </Reveal>
       </div>
     </Section>
   )

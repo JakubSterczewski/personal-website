@@ -36,7 +36,9 @@ export function SectionHeader({
   lead?: string
 }) {
   return (
-    <header className="mb-12 max-w-2xl">
+    // The header rises in with the cards below it, rather than standing still
+    // while they move.
+    <Reveal className="mb-12 block max-w-2xl">
       {index && (
         <span className="font-mono text-xs tracking-[0.2em] text-jade-500 uppercase">{index}</span>
       )}
@@ -48,7 +50,7 @@ export function SectionHeader({
         {title}
       </h2>
       {lead && <p className="mt-4 text-[15px] leading-relaxed text-bone-500">{lead}</p>}
-    </header>
+    </Reveal>
   )
 }
 

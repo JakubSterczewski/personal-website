@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import { projects, profile } from './data/portfolio'
 import { Link, useDocumentMeta, useRouter } from './router'
 import Nav from './components/Nav'
@@ -60,7 +61,9 @@ export default function App() {
   else page = <NotFound />
 
   return (
-    <>
+    // `reducedMotion="user"` drops the movement for anyone who asked their
+    // system for less of it; the fades stay.
+    <MotionConfig reducedMotion="user">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-bone-100 focus:px-4 focus:py-2 focus:text-sm focus:text-ink-950"
@@ -71,6 +74,6 @@ export default function App() {
       <Nav />
       <div id="main">{page}</div>
       <Footer />
-    </>
+    </MotionConfig>
   )
 }
