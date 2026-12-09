@@ -616,30 +616,14 @@ export const education = [
     city: 'Warsaw',
     detail: 'Computer Science',
   },
-  {
-    period: 'Sep 2019 – Apr 2024',
-    school: 'Technical High School of Mechatronics No. 1',
-    city: 'Warsaw',
-    detail: 'IT Technician',
-  },
 ]
 
 export const certifications = [
   { date: 'May 2023', name: 'Microsoft Azure Fundamentals' },
-  { date: 'Apr 2023', name: 'SEP G1 — Electrical Qualifications' },
   { date: 'Apr 2022', name: 'Microsoft Security, Compliance and Identity Fundamentals' },
   { date: 'Jan 2022', name: 'Microsoft 365 Fundamentals' },
   { date: 'Jun 2021', name: 'Cisco CCNA' },
 ]
-
-export const languages = [
-  { name: 'Polish', level: 'Native' },
-  { name: 'English', level: 'B2' },
-  { name: 'German', level: 'A2' },
-  { name: 'Spanish', level: 'A1' },
-]
-
-export const interests = ['Tennis', 'Gym', 'Startup experimentation']
 
 /**
  * Contact form endpoint.

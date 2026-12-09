@@ -1,5 +1,5 @@
-import { Award, GraduationCap, Languages as LanguagesIcon } from 'lucide-react'
-import { certifications, education, interests, languages, skillGroups } from '../data/portfolio'
+import { Award, GraduationCap } from 'lucide-react'
+import { certifications, education, skillGroups } from '../data/portfolio'
 import { Reveal, SECTION_RHYTHM, Section, SectionHeader, Tag } from './primitives'
 
 function Card({
@@ -24,16 +24,19 @@ function Card({
   )
 }
 
+/**
+ * The stack on the left, the paper trail on the right. Languages and the full
+ * certificate list belong in the CV — this page is the portfolio.
+ */
 export default function About() {
   return (
     <Section id="about" className="border-t border-white/8" padding={SECTION_RHYTHM}>
       <SectionHeader
-        title="Skills, education and certifications"
-        lead="No percentage bars. What I use regularly, where I studied, and what I have formally certified."
+        title="Core stack and background"
+        lead="Technical stack, academic background, and industry certifications."
       />
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        {/* Skills — spans two columns on wide screens */}
+      <div className="grid items-start gap-4 lg:grid-cols-3">
         <Reveal className="lg:col-span-2">
           <Card title="Technologies" className="h-full">
             <div className="space-y-6">
@@ -71,40 +74,24 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <Card title="Languages" icon={LanguagesIcon}>
-              <ul className="space-y-2.5">
-                {languages.map((l) => (
-                  <li key={l.name} className="flex items-baseline justify-between gap-4">
-                    <span className="text-[14px] text-bone-300">{l.name}</span>
-                    <span className="font-mono text-[11px] text-bone-500">{l.level}</span>
+            <Card title="Certifications" icon={Award}>
+              <ul>
+                {certifications.map((c) => (
+                  <li
+                    key={c.name}
+                    className="flex items-baseline gap-4 border-b border-white/6 py-3.5 first:pt-0 last:border-0 last:pb-0"
+                  >
+                    <span className="w-16 shrink-0 font-mono text-[11px] whitespace-nowrap text-bone-600">
+                      {c.date}
+                    </span>
+                    <span className="text-[13.5px] leading-snug text-bone-300">{c.name}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 border-t border-white/8 pt-4 text-[13px] leading-relaxed text-bone-600">
-                Outside work: {interests.join(', ').toLowerCase()}.
-              </p>
             </Card>
           </Reveal>
         </div>
       </div>
-
-      <Reveal delay={0.15} className="mt-4 block">
-        <Card title="Certifications" icon={Award}>
-          <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-            {certifications.map((c) => (
-              <li
-                key={c.name}
-                className="flex items-baseline gap-3 border-b border-white/6 pb-3 last:border-0"
-              >
-                <span className="shrink-0 font-mono text-[11px] whitespace-nowrap text-bone-600">
-                  {c.date}
-                </span>
-                <span className="text-[13.5px] leading-snug text-bone-300">{c.name}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      </Reveal>
     </Section>
   )
 }
