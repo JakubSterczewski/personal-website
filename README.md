@@ -25,7 +25,7 @@ w modalu generują się z tego pliku.
 | Certyfikaty, języki, edukacja, umiejętności | `certifications`, `languages`, `education`, `skillGroups` |
 | Repozytoria uczelniane | `coursework` |
 | Nagłówek hero, bio, linki, e-mail | `profile` |
-| Klucz formularza kontaktowego | `WEB3FORMS_ACCESS_KEY` |
+| Klucz formularza kontaktowego | `VITE_WEB3FORMS_ACCESS_KEY` w `.env.local` (patrz [Formularz kontaktowy](#formularz-kontaktowy)) |
 
 ### Dodanie projektu
 
@@ -103,13 +103,27 @@ komunikatem zamiast po cichu wgrać niepełny katalog.
 
 Działa bez backendu przez [Web3Forms](https://web3forms.com):
 
-1. Załóż darmowy access key (podajesz tylko swój e-mail).
-2. Wklej go w `WEB3FORMS_ACCESS_KEY` w `src/data/portfolio.ts`.
+1. Załóż darmowy access key na https://web3forms.com — podajesz tylko swój
+   e-mail, klucz (UUID) przychodzi na skrzynkę.
+2. Lokalnie: utwórz `.env.local` w katalogu projektu (jest w `.gitignore`):
 
-Dopóki klucza nie ma, przycisk „Send message" jest nieaktywny i pod formularzem
-wyświetla się informacja, żeby napisać bezpośrednio na maila. Formularz ma
-przełącznik intencji (rekrutacja / zlecenie), który trafia do tematu wiadomości,
-oraz honeypot na boty.
+   ```
+   VITE_WEB3FORMS_ACCESS_KEY=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+   ```
+
+   i zrestartuj `npm run dev` — Vite czyta env tylko przy starcie.
+3. Na hostingu (Vercel / Netlify / Cloudflare Pages): ta sama zmienna w
+   ustawieniach projektu, w sekcji environment variables. Musi być ustawiona
+   **przed** buildem, bo Vite wkleja ją do bundla w trakcie `npm run build`.
+
+Klucz nie jest sekretem — Web3Forms to publiczny identyfikator odbiorcy i tak
+trafia do kodu strony. Zmienna środowiskowa służy tylko temu, żeby nie leżał w
+repozytorium. Jeśli wolisz prościej, nadal można go wpisać na sztywno w
+`WEB3FORMS_ACCESS_KEY` w `src/data/portfolio.ts` — env ma pierwszeństwo.
+
+Dopóki klucza nie ma, formularz nadal waliduje pola, a przy wysyłce pokazuje
+komunikat z linkiem `mailto:`, żeby wiadomość nie przepadła po cichu. W trybie
+`dev` powód ląduje dodatkowo w konsoli. Formularz ma honeypot na boty.
 
 ## Grafiki
 

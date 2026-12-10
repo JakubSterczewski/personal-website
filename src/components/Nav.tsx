@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Github, Linkedin, Menu, X } from 'lucide-react'
 import { profile } from '../data/portfolio'
 import { Link } from '../router'
@@ -31,6 +32,20 @@ export default function Nav() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  /* Escape closes the sheet; crossing into the desktop breakpoint drops it too. */
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = () => mq.matches && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    mq.addEventListener('change', onChange)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      mq.removeEventListener('change', onChange)
+    }
+  }, [open])
 
   return (
     <header
@@ -91,20 +106,69 @@ export default function Nav() {
         </div>
       </nav>
 
-      {open && (
-        <div className="border-t border-white/8 bg-ink-950/95 px-6 py-3 backdrop-blur-xl md:hidden">
-          {LINKS.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
+      <AnimatePresence>
+        {open && (
+          <>
+            {/* Tap-away target. Plain opacity fade — no backdrop-filter, which flickers
+                when it animates on top of the bar's own blur. */}
+            <motion.button
+              type="button"
+              aria-hidden
+              tabIndex={-1}
               onClick={() => setOpen(false)}
-              className="block py-2.5 text-sm text-bone-300"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: 'linear' }}
+              className="fixed inset-0 top-16 -z-10 cursor-default bg-ink-950/55 md:hidden"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              style={{ willChange: 'transform, opacity' }}
+              className="px-4 pb-4 md:hidden"
             >
-              {l.label}
-            </Link>
-          ))}
-        </div>
-      )}
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-850 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]">
+                <div className="p-1.5">
+                  {LINKS.map((l) => (
+                    <Link
+                      key={l.to}
+                      to={l.to}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3.5 py-3 text-sm text-bone-300 transition-colors hover:bg-white/5 hover:text-bone-100"
+                    >
+                      {l.label}
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Socials — hidden in the bar on the smallest widths, so surfaced here. */}
+                <div className="flex items-center gap-2 border-t border-white/8 p-3 sm:hidden">
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] py-2.5 text-[13px] text-bone-300 transition-colors hover:border-white/20 hover:text-bone-100"
+                  >
+                    <Github size={15} /> GitHub
+                  </a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] py-2.5 text-[13px] text-bone-300 transition-colors hover:border-white/20 hover:text-bone-100"
+                  >
+                    <Linkedin size={15} /> LinkedIn
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   )
 }

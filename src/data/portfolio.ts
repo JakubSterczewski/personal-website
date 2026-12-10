@@ -639,7 +639,19 @@ export const certifications = [
 
 /**
  * Contact form endpoint.
- * Create a free access key at https://web3forms.com and paste it below —
- * submissions are then emailed straight to the address above, no backend needed.
+ *
+ * Create a free access key at https://web3forms.com (it is mailed to the address
+ * below) — submissions are then relayed to that inbox with no backend of our own.
+ *
+ * The key is a public submission identifier, not a secret: it ships inside the
+ * client bundle either way. It still reads from the environment first so the repo
+ * does not carry it — put it in `.env.local` for `npm run dev`, and in the host's
+ * build-time environment for deploys:
+ *
+ *     VITE_WEB3FORMS_ACCESS_KEY=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+ *
+ * With no key the form validates and then tells the visitor to use the email
+ * address instead, rather than silently dropping the message.
  */
-export const WEB3FORMS_ACCESS_KEY = 'PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE'
+export const WEB3FORMS_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? 'PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE'

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   AlertCircle,
@@ -125,7 +125,18 @@ export default function Contact() {
   const [state, setState] = useState<State>('idle')
   const [errors, setErrors] = useState<Errors>({})
 
-  const configured = !WEB3FORMS_ACCESS_KEY.startsWith('PASTE-')
+  // A real key is a UUID; treat a placeholder, a blank or a stray env value as unset.
+  const key = WEB3FORMS_ACCESS_KEY.trim()
+  const configured = key.length > 20 && !key.startsWith('PASTE-')
+
+  // The visitor-facing notice stays generic; the reason belongs in the dev console.
+  useEffect(() => {
+    if (!configured && import.meta.env.DEV) {
+      console.warn(
+        '[contact] VITE_WEB3FORMS_ACCESS_KEY is not set — the form falls back to the email address. Add it to .env.local and restart the dev server.',
+      )
+    }
+  }, [configured])
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -348,8 +359,14 @@ export default function Contact() {
               <Notice key="unconfigured" tone="muted">
                 <AlertCircle size={15} className="mt-px shrink-0 text-bone-600" />
                 <span>
-                  Set WEB3FORMS_ACCESS_KEY in src/data/portfolio.ts to activate this form. Until
-                  then, use the email above.
+                  This form is not live yet — the quickest way to reach me is{' '}
+                  <a
+                    className="underline decoration-white/25 underline-offset-2"
+                    href={`mailto:${profile.email}`}
+                  >
+                    {profile.email}
+                  </a>
+                  .
                 </span>
               </Notice>
             )}
