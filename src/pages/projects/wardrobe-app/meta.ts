@@ -21,7 +21,9 @@ const meta: ProjectMeta = {
     figma: 'https://www.figma.com/design/2Yv2WxL7ICoVkFd4m2LOzE/Untitled?node-id=0-1&t=28jKpwNNg01pmE3S-1',
   },
   privateSource: true,
-  image: '/thumbs/LYOAIZwsDiQ.jpg',
+  images: [
+    '/thumbs/LYOAIZwsDiQ.jpg',
+  ],
 }
 
 export default meta

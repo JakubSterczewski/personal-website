@@ -19,7 +19,9 @@ const meta: ProjectMeta = {
     live: 'https://starkiminiatures.com/',
   },
   privateSource: true,
-  image: '/shots/starki-miniatures.jpg',
+  images: [
+    '/shots/starki-miniatures.jpg',
+  ],
 }
 
 export default meta

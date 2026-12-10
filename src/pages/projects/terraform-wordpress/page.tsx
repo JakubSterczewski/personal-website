@@ -1,19 +1,10 @@
-import { Diagram, Notes, Panel, Prose } from '../../../components/project/body'
+import { Notes, Panel, Prose } from '../../../components/project/body'
 import ProjectPage from '../../../components/project/ProjectPage'
 import meta from './meta'
 
 export default function TerraformWordpressPage() {
   return (
     <ProjectPage {...meta}>
-      <Diagram
-        lines={[
-          'Internet ─▶ ALB :80 ─▶ WordPress ASG  (2 AZ, CPU 60% target)',
-          '                            ├──▶ EFS   /var/www/html',
-          '                            └──▶ RDS   MySQL 8.0, Multi-AZ',
-          'Internet ─▶ NLB :22 ─▶ Bastion ASG ─▶ private subnets',
-        ]}
-      />
-
       <Prose>
         Infrastructure as code for a production-shaped WordPress deployment. A single stack, parameterised by region and environment, builds everything from the VPC up to auto-scaled application instances — with Terraform validating both inputs and rejecting anything outside the allowed set.
       </Prose>

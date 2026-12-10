@@ -37,13 +37,10 @@ export interface ProjectMeta {
   }
   /** Source is private or belongs to a client — renders an explanatory badge. */
   privateSource?: boolean
-  /** Path under /public, or a YouTube id that doubles as the still frame. */
-  image?: string
-  /** Stills shown under the video, or on their own when there is none. */
-  gallery?: string[]
   /**
-   * Narrow vertical form of the system, for the card's visual rail. Each entry
-   * is one stage in the pipeline, top to bottom.
+   * Screenshots under /public. The first one is the project's face: the card
+   * on the home page and the lead frame on its own page. The rest are stills
+   * below it. A project with no screenshot simply shows none.
    */
-  stages?: string[]
+  images?: string[]
 }

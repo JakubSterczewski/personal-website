@@ -18,14 +18,6 @@ const meta: ProjectMeta = {
   ],
   links: {},
   privateSource: true,
-  stages: [
-    'Terraform',
-    'VPC',
-    'ALB',
-    'WordPress ASG',
-    'EFS',
-    'MySQL 8.0',
-  ],
 }
 
 export default meta

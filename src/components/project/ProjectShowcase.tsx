@@ -9,9 +9,12 @@ export default function ProjectShowcase({ project }: { project: ProjectMeta }) {
   const [openShot, setOpenShot] = useState<number | null>(null)
 
   const video = project.links.youtube ? youtubeId(project.links.youtube) : null
-  const gallery = project.gallery ?? []
-  // With no video the lead image carries the page, so it is not repeated below.
-  const lead = !video && project.image ? project.image : null
+  const images = project.images ?? []
+  // The first screenshot is the project's face: the demo stands in for it when
+  // there is one, otherwise it leads the page. Either way the stills below
+  // start from the second one, so nothing is shown twice.
+  const lead = video ? null : (images[0] ?? null)
+  const gallery = images.slice(1)
 
   return (
     <>

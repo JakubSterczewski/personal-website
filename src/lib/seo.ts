@@ -13,6 +13,6 @@ export function projectMeta(project: ProjectMeta) {
   return {
     title: `${project.title} — ${SITE_NAME}`,
     description: `${project.hook} Built with ${project.stack.slice(0, 4).join(', ')}.`,
-    image: project.image ?? FALLBACK_IMAGE,
+    image: project.images?.[0] ?? FALLBACK_IMAGE,
   }
 }

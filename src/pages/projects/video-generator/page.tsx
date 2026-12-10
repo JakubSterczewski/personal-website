@@ -1,21 +1,10 @@
-import { Callout, Diagram, Notes, Panel, Prose, Split } from '../../../components/project/body'
+import { Callout, Notes, Panel, Prose, Split } from '../../../components/project/body'
 import ProjectPage from '../../../components/project/ProjectPage'
 import meta from './meta'
 
 export default function VideoGeneratorPage() {
   return (
     <ProjectPage {...meta}>
-      <Diagram
-        lines={[
-          'Browser ──▶ Next.js ──▶ Supabase   (record, status)',
-          '              │',
-          '              └──▶ Redis ◀──▶ Worker ──▶ ElevenLabs  (speech)',
-          '                                 │ ──▶ MuseTalk    (lip-sync)',
-          '                                 │ ──▶ FFmpeg      (MP4 9:16)',
-          '                                 └──▶ Supabase     (files, done)',
-        ]}
-      />
-
       <Prose>
         A Next.js application that generates UGC-style videos end to end: pick or upload an avatar,
         pick an ElevenLabs voice, write the line, and a background worker returns a rendered 9:16

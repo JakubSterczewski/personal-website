@@ -85,29 +85,6 @@ export function Figure({
   )
 }
 
-/**
- * Monospace sketch — architecture, a request path, a directory tree. Scrolls
- * horizontally on a narrow screen rather than reflowing, since reflowed ASCII
- * is unreadable.
- */
-export function Diagram({ lines, caption }: { lines: string[]; caption?: ReactNode }) {
-  return (
-    <figure className="relative overflow-hidden rounded-xl border border-white/8 bg-ink-900">
-      <div className="bg-grid absolute inset-0 opacity-50" />
-      <div className="relative overflow-x-auto p-5">
-        <pre className="font-mono text-[10.5px] leading-[2] whitespace-pre text-bone-500 sm:text-[12px]">
-          {lines.join('\n')}
-        </pre>
-      </div>
-      {caption && (
-        <figcaption className="relative border-t border-white/8 px-5 py-2.5 font-mono text-[11.5px] text-bone-600">
-          {caption}
-        </figcaption>
-      )}
-    </figure>
-  )
-}
-
 /** Aside for a caveat or a decision worth calling out. */
 export function Callout({ children }: { children: ReactNode }) {
   return (

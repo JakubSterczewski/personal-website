@@ -22,15 +22,6 @@ const meta: ProjectMeta = {
   ],
   links: {},
   privateSource: true,
-  stages: [
-    'Next.js',
-    'Redis',
-    'Node.js',
-    'ElevenLabs',
-    'MuseTalk',
-    'FFmpeg',
-    'Supabase',
-  ],
 }
 
 export default meta

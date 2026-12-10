@@ -17,7 +17,9 @@ const meta: ProjectMeta = {
     youtube: 'https://www.youtube.com/watch?v=8v6zEjyLdSI',
   },
   privateSource: true,
-  image: '/thumbs/8v6zEjyLdSI.jpg',
+  images: [
+    '/thumbs/8v6zEjyLdSI.jpg',
+  ],
 }
 
 export default meta

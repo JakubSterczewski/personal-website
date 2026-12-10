@@ -18,8 +18,8 @@ const meta: ProjectMeta = {
     youtube: 'https://www.youtube.com/watch?v=qVXCRP3UDl8',
   },
   privateSource: true,
-  image: '/thumbs/qVXCRP3UDl8.jpg',
-  gallery: [
+  images: [
+    '/thumbs/qVXCRP3UDl8.jpg',
     '/shots/country-hide-and-seek-1.jpg',
     '/shots/country-hide-and-seek-2.jpg',
     '/shots/country-hide-and-seek-3.jpg',

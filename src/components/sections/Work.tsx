@@ -3,15 +3,17 @@ import type { ProjectMeta } from '../../data/projects'
 import { projects } from '../../pages/projects'
 import { Link } from 'react-router-dom'
 import { Reveal, Section, SectionHeader } from '../primitives'
-import ProjectMedia from '../ProjectMedia'
 
 /**
- * Featured card: title, hook and stack on the left; the project's own visual
- * framed on the right, bleeding off the card's right edge so it reads as part
- * of the card rather than a backdrop. The whole card is one link — a single
- * "View project" affordance instead of a row of competing buttons.
+ * Featured card: title, hook and stack on the left; the project's first
+ * screenshot framed on the right, bleeding off the card's edge so it reads as
+ * part of the card rather than a backdrop. A project with no screenshot gets
+ * no frame — the copy takes the whole card instead of a placeholder. The whole
+ * card is one link, a single "View project" affordance.
  */
 function FeaturedCard({ project }: { project: ProjectMeta }) {
+  const shot = project.images?.[0]
+
   return (
     <Link
       to={`/projects/${project.id}`}
@@ -40,17 +42,25 @@ function FeaturedCard({ project }: { project: ProjectMeta }) {
         </div>
       </div>
 
-      {/* Visual rail — hidden on narrow cards where it would squeeze the copy. */}
-      <div className="relative hidden w-[40%] shrink-0 sm:block">
-        {/* Small jade disc behind the frame — an underline, not a spotlight. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 left-1/2 h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-jade-500/20 blur-[48px]"
-        />
-        <div className="absolute inset-y-6 right-[-3.5rem] left-0 overflow-hidden rounded-lg border border-white/10 bg-ink-900 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-          <ProjectMedia project={project} className="h-full w-full" />
+      {/* Hidden on narrow cards too, where it would squeeze the copy. */}
+      {shot && (
+        <div className="relative hidden w-[40%] shrink-0 sm:block">
+          {/* Small jade disc behind the frame — an underline, not a spotlight. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 left-1/2 h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-jade-500/20 blur-[48px]"
+          />
+          <div className="absolute inset-y-6 right-[-3.5rem] left-0 overflow-hidden rounded-lg border border-white/10 bg-ink-900 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+            <img
+              src={shot}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full origin-left object-cover object-left"
+            />
+          </div>
         </div>
-      </div>
+      )}
     </Link>
   )
 }

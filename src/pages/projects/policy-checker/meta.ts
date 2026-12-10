@@ -18,14 +18,6 @@ const meta: ProjectMeta = {
   links: {
     github: 'https://github.com/JakubSterczewski/PolicyChecker',
   },
-  stages: [
-    'Request',
-    'Rule engine',
-    'Effects',
-    'Approval groups',
-    'Snapshot',
-    'PostgreSQL',
-  ],
 }
 
 export default meta
