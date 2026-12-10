@@ -1,7 +1,12 @@
 /**
- * Single source of truth for every piece of content on the site.
- * Adding a project = adding one object to `projects`. The UI derives the
- * cards, the filters, the modal and the link buttons from this file alone.
+ * The index every part of the site reads from: cards, filters, link buttons,
+ * meta tags and the per-project HTML written by `scripts/prerender.mjs`.
+ * Adding a project = adding one object to `projects`.
+ *
+ * Long-form content is the one thing that does not have to live here. A
+ * project with a file in `src/projects/<id>.tsx` keeps its write-up there as
+ * real markup and may leave `overview` and `highlights` out; everything else
+ * on the record stays, because more than one view needs it.
  */
 
 export type Category = 'web' | 'gamedev' | 'systems'
@@ -35,10 +40,14 @@ export interface Project {
   facts?: { label: string; value: string }[]
   /** Shown as a small label on the card, e.g. "Commission". */
   context?: string
-  /** Two or three sentences in the modal. */
-  overview: string
-  /** The engineering substance. Keep each line concrete. */
-  highlights: string[]
+  /**
+   * Two or three sentences on the project page. Optional: a project with a
+   * write-up of its own in `src/projects/<id>.tsx` keeps its prose there, so
+   * the text can carry links, figures and headings instead of being one string.
+   */
+  overview?: string
+  /** The engineering substance, same deal as `overview`. Keep each line concrete. */
+  highlights?: string[]
   stack: string[]
   /** First four are shown on the card; the modal lists all of them. */
   links: {
@@ -80,16 +89,7 @@ export const projects: Project[] = [
     status: 'shipped',
     startedAt: '2025',
     endedAt: 'present',
-    overview:
-      'A Next.js application that generates UGC-style videos end to end: pick or upload an avatar, pick an ElevenLabs voice, write the line, and a background worker returns a rendered 9:16 MP4. Rendering takes minutes, so nothing happens inside the HTTP request — the web layer only enqueues work and the queue owns the rest.',
-    highlights: [
-      'Five-process architecture: Next.js web layer, BullMQ worker pool, Redis queue, a local MuseTalk lip-sync server, and Supabase for Postgres, Auth and Storage.',
-      'Jobs survive restarts. Redis runs with AOF persistence, stalled jobs are re-queued when a worker dies, and a pg_cron sweep fails records that get stuck anyway.',
-      'Retries are credit-aware: a retried video reuses the audio already generated, so ElevenLabs is never billed twice for the same job.',
-      'Per-queue concurrency limits (video vs. avatar) because MuseTalk on CPU renders exactly one video at a time — more workers would only deepen the queue.',
-      'Graceful degradation: if Redis is unreachable the route gives up after 5s and marks the record failed instead of leaving it queued forever.',
-      'Deployed with pm2 under a dedicated namespace so process commands never touch other apps on the same server.',
-    ],
+    /* Write-up: src/projects/video-generator.tsx */
     stack: [
       'Next.js',
       'TypeScript',
@@ -122,15 +122,7 @@ export const projects: Project[] = [
     featured: true,
     status: 'shipped',
     startedAt: '2025',
-    overview:
-      'A fullstack Next.js tool that evaluates purchase requests against a configurable policy rule set and routes them to the right approvers. Built MVP-first, with every architectural decision written down and justified in the repository rather than left implicit in the code.',
-    highlights: [
-      'Rules are authored through a condition builder with composable effects (REQUIRE_REVIEW, REJECT, REQUIRE_FIELD). Overlapping rules all evaluate, and the engine resolves to the most severe outcome.',
-      'Multi-group approval instead of a single approver, so sickness or turnover cannot deadlock the process. One reviewer can clear several groups at once; any rejection ends the flow immediately.',
-      'Evaluation history is stored twice on purpose: a frozen JSON snapshot that survives later schema changes, plus normalised per-rule rows that make "which rule rejects most often" a plain SQL query.',
-      'Fullstack Next.js with Server Actions over a separate NestJS backend — the application layer is already isolated from the UI, so extracting a service later needs no rewrite of the business logic.',
-      'Attachments on S3-compatible Supabase Storage with an explicit allow-list (PDF, images, Office documents) and a 10 MB cap; archives and executables are excluded to keep the attack surface small.',
-    ],
+    /* Write-up: src/projects/policy-checker.tsx */
     stack: ['Next.js', 'App Router', 'Server Actions', 'TypeScript', 'Supabase', 'PostgreSQL'],
     links: { github: 'https://github.com/JakubSterczewski/PolicyChecker' },
     diagram: [

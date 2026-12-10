@@ -1,139 +1,33 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, X } from 'lucide-react'
-import { projects, type Project } from '../data/portfolio'
-import { formatPeriod } from '../lib/period'
-import { Link, useDocumentMeta } from '../router'
-import { availability, youtubeId } from './links'
-import ProjectMedia from './ProjectMedia'
-import { Tag } from './primitives'
-import TechIcon from './TechIcon'
-
-function Panel({
-  title,
-  children,
-  className = '',
-}: {
-  title: string
-  children: React.ReactNode
-  className?: string
-}) {
-  return (
-    <section className={`rounded-xl border border-white/8 bg-ink-850 p-6 ${className}`}>
-      <h2 className="mb-5 font-mono text-[11px] tracking-[0.16em] text-bone-600 uppercase">
-        {title}
-      </h2>
-      {children}
-    </section>
-  )
-}
+import { useState, type ReactNode } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { projects, type Project } from '../../data/portfolio'
+import { formatPeriod } from '../../lib/period'
+import { availability, youtubeId } from '../links'
+import ProjectMedia from '../ProjectMedia'
+import { Tag } from '../primitives'
+import TechIcon from '../TechIcon'
+import Lightbox from './Lightbox'
 
 /**
- * Full-size view of one gallery still. Closes on Escape, on the backdrop and
- * on the button; arrow keys step through the rest of the gallery.
+ * The frame every project page shares: back link, header, stack chips, link
+ * buttons, media, and the previous/next pair at the bottom. The write-up goes
+ * in as `children`, so a page can say whatever it needs to without this file
+ * growing a field for it.
+ *
+ * It takes the whole `project` record rather than a dozen separate props,
+ * because that record is already the single source of truth the cards, the
+ * meta tags and `scripts/prerender.mjs` read from — splitting it here would
+ * mean maintaining the same title in two places.
  */
-function Lightbox({
-  images,
-  index,
-  title,
-  onClose,
-  onStep,
+export default function ProjectLayout({
+  project,
+  children,
 }: {
-  images: string[]
-  index: number
-  title: string
-  onClose: () => void
-  onStep: (delta: number) => void
+  project: Project
+  children: ReactNode
 }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') onStep(1)
-      if (e.key === 'ArrowLeft') onStep(-1)
-    }
-    window.addEventListener('keydown', onKey)
-    // The page behind must not scroll while the overlay is up.
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = overflow
-    }
-  }, [onClose, onStep])
-
-  // No backdrop blur here: blurring a full-screen layer over a playing video
-  // iframe is what made opening a shot stutter.
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.18 }}
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${title} — screenshot ${index + 1} of ${images.length}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/96 p-3 sm:p-6"
-    >
-      <button
-        onClick={onClose}
-        aria-label="Close"
-        className="absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-ink-900/80 text-bone-300 transition-colors hover:border-white/25 hover:text-bone-100"
-      >
-        <X size={18} />
-      </button>
-
-      {images.length > 1 && (
-        <>
-          <button
-            onClick={(e) => {
-              e.stopPropagation()
-              onStep(-1)
-            }}
-            aria-label="Previous screenshot"
-            className="absolute left-3 grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-ink-900/80 text-bone-300 transition-colors hover:border-white/25 hover:text-bone-100 sm:left-6"
-          >
-            <ArrowLeft size={18} />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation()
-              onStep(1)
-            }}
-            aria-label="Next screenshot"
-            className="absolute right-3 grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-ink-900/80 text-bone-300 transition-colors hover:border-white/25 hover:text-bone-100 sm:right-6"
-          >
-            <ArrowRight size={18} />
-          </button>
-        </>
-      )}
-
-      <motion.img
-        key={images[index]}
-        src={images[index]}
-        alt={`${title} screenshot`}
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] max-w-[94vw] rounded-xl border border-white/10 object-contain"
-      />
-
-      {images.length > 1 && (
-        <span className="absolute bottom-5 font-mono text-[11px] text-bone-500">
-          {index + 1} / {images.length}
-        </span>
-      )}
-    </motion.div>
-  )
-}
-
-export default function ProjectPage({ project }: { project: Project }) {
-  useDocumentMeta(
-    `${project.title} — Jakub Sterczewski`,
-    `${project.hook} Built with ${project.stack.slice(0, 4).join(', ')}.`,
-  )
-
   const [openShot, setOpenShot] = useState<number | null>(null)
 
   const video = project.links.youtube ? youtubeId(project.links.youtube) : null
@@ -275,24 +169,9 @@ export default function ProjectPage({ project }: { project: Project }) {
           )}
         </AnimatePresence>
 
-        {/* Body — full width, so a future write-up can bring its own diagrams
-            and tables without fighting a sidebar for room. */}
-        <div className="mt-12 grid gap-5">
-          <p className="max-w-4xl text-[15.5px] leading-relaxed text-bone-500">
-            {project.overview}
-          </p>
-
-          <Panel title="Engineering notes">
-            <ul className="space-y-4">
-              {project.highlights.map((h) => (
-                <li key={h} className="flex gap-3 text-[14.5px] leading-relaxed text-bone-500">
-                  <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-jade-500" />
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        </div>
+        {/* Body — full width, so a write-up can bring its own diagrams and
+            tables without fighting a sidebar for room. */}
+        <div className="mt-12 grid gap-5">{children}</div>
 
         {/* Prev / next */}
         <nav className="mt-16 grid gap-4 border-t border-white/8 pt-8 sm:grid-cols-2">

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Github, Linkedin, Menu, X } from 'lucide-react'
 import { profile } from '../data/portfolio'
-import { Link } from '../router'
+import { Link } from 'react-router-dom'
 
 /** Section anchors on the home route — reachable from a project page too. */
 const LINKS = [

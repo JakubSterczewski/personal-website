@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { profile } from '../data/portfolio'
-import { Link } from '../router'
+import { Link } from 'react-router-dom'
 import InteractiveGrid from './InteractiveGrid'
 import TechIcon from './TechIcon'
 

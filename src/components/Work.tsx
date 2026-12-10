@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { projects, type Project } from '../data/portfolio'
-import { Link } from '../router'
+import { Link } from 'react-router-dom'
 import { Reveal, Section, SectionHeader } from './primitives'
 import ProjectMedia from './ProjectMedia'
 

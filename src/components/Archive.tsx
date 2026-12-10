@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Github } from 'lucide-react'
 import { CATEGORY_LABEL, projects, type Category, type Project } from '../data/portfolio'
 import { formatPeriodShort } from '../lib/period'
-import { Link } from '../router'
+import { Link } from 'react-router-dom'
 import { SECTION_RHYTHM, Section, SectionHeader } from './primitives'
 
 const EASE = [0.22, 1, 0.36, 1] as const

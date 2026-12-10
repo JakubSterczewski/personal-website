@@ -14,13 +14,16 @@ npm run preview  # podgląd produkcyjnego builda
 
 ## Gdzie co zmienić
 
-Cała treść strony siedzi w **jednym pliku**: `src/data/portfolio.ts`.
+Metadane całej strony siedzą w **jednym pliku**: `src/data/portfolio.ts`.
 Komponenty nie zawierają żadnych danych — karty, filtry, liczniki i przyciski
-w modalu generują się z tego pliku.
+na podstronach generują się z tego pliku. Wyjątkiem są dłuższe opisy projektów,
+które mogą mieszkać we własnych plikach w `src/projects/` — patrz
+[Podstrony projektów](#podstrony-projektów).
 
 | Chcesz zmienić | Edytuj |
 | --- | --- |
 | Dodać / opisać projekt (i jego podstronę) | tablica `projects` |
+| Rozbudowany opis jednego projektu (tabele, figury, własny JSX) | `src/projects/<id>.tsx` + wpis w `src/projects/index.ts` |
 | Przenieść projekt na górę strony | `featured: true` |
 | Certyfikaty, języki, edukacja, umiejętności | `certifications`, `languages`, `education`, `skillGroups` |
 | Repozytoria uczelniane | `coursework` |
@@ -82,9 +85,58 @@ Każdy projekt ma własny adres: `/projects/<id>`, gdzie `id` to pole `id` z
 `portfolio.ts`. Kliknięcie w kartę (na stronie głównej i w archiwum) prowadzi na
 tę podstronę — nie ma już modala.
 
-Routing obsługuje `src/router.tsx` (~120 linii, bez react-routera). Linki są
-prawdziwymi `<a>`, więc środkowy przycisk myszy i „otwórz w nowej karcie"
-działają normalnie.
+Routing obsługuje React Router (`src/routes.tsx`). Trasy są trzy: strona
+główna, `/projects/:id` i 404. Wspólny layout (`src/components/Root.tsx`) trzyma
+pasek nawigacji, stopkę i `<ScrollRestoration />`, więc „wstecz" wraca na to
+samo miejsce strony, a nowe wejście zaczyna się od góry albo od kotwicy z hasha.
+
+### Opis projektu we własnym pliku
+
+Podstrona składa się z dwóch warstw:
+
+- **`src/components/project/ProjectLayout.tsx`** — rama wspólna dla wszystkich:
+  powrót, nagłówek, chipsy technologii, przyciski linków, wideo/galeria,
+  poprzedni/następny. Przyjmuje rekord projektu i `children`.
+- **`src/projects/<id>.tsx`** — opis tego jednego projektu, jako zwykły JSX.
+
+Projekt bez własnego pliku dostaje `DefaultBody`, czyli `overview` +
+`highlights` z `portfolio.ts` — i tak wygląda większość. Projekt, który
+potrzebuje więcej (tabela, wykres, figura z podpisem, własny komponent), dostaje
+plik i pisze w nim, co chce:
+
+```tsx
+// src/projects/moj-projekt.tsx
+import { Panel, Notes, Prose, Split, Callout } from '../components/project/body'
+
+export default function MojProjekt() {
+  return (
+    <>
+      <Prose>Akapit z <a href="...">linkiem</a> w środku.</Prose>
+      <Panel title="Rule engine">
+        <Notes items={['Konkret', 'Drugi konkret']} />
+      </Panel>
+      <Callout>Decyzja warta wyróżnienia.</Callout>
+    </>
+  )
+}
+```
+
+Potem jedna linijka w `src/projects/index.ts`:
+
+```ts
+'moj-projekt': lazy(() => import('./moj-projekt')),
+```
+
+Wpisy są `lazy`, więc opis trafia do przeglądarki dopiero przy wejściu na dany
+projekt — strona główna nie tyje od długich write-upów.
+
+Gotowe klocki w `src/components/project/body.tsx`: `Prose`, `Panel`, `Notes`,
+`Steps`, `Facts`, `Figure`, `Diagram`, `Callout`, `Split`. Nie trzeba ich
+używać — można napisać własny markup, bo `children` nie narzuca niczego.
+
+Projekt z własnym plikiem może pominąć `overview` i `highlights` w
+`portfolio.ts` (tak mają `video-generator` i `policy-checker`); reszta pól
+zostaje, bo czytają je karty, meta-tagi i prerender.
 
 `npm run build` uruchamia na końcu `scripts/prerender.mjs`, który tworzy
 `dist/projects/<id>/index.html` dla każdego projektu — z własnym `<title>`,
