@@ -1,28 +1,23 @@
-import type { Project } from '../data/portfolio'
+import type { ProjectMeta } from '../data/projects'
 import TechIcon, { hasTechIcon } from './TechIcon'
 
 /**
- * Visual for a project.
+ * Visual for a project card.
  *
- * Projects with a demo get a real frame from that demo. Projects that have no
- * screen worth showing (infrastructure, queues, APIs) get the shape of the
- * system instead of a stock image — a vertical pipeline in the card's narrow
- * rail (`stages`), and the full ASCII sketch on the project page (`diagram`).
+ * Projects with a demo get a real frame from it. Projects with no screen worth
+ * showing (infrastructure, queues, APIs) get the shape of the system instead
+ * of a stock image: a vertical pipeline built from `stages`.
  */
 export default function ProjectMedia({
   project,
-  variant = 'rail',
   className = '',
 }: {
-  project: Project
-  /** 'rail' is the tall narrow column on a card; 'wide' is the page header. */
-  variant?: 'rail' | 'wide'
+  project: ProjectMeta
   className?: string
 }) {
   if (project.image) {
     // On a card the frame is cropped by the card's right edge, so the shot is
     // anchored left — the whole left side of the screen stays visible.
-    const anchor = variant === 'rail' ? 'object-left origin-left' : 'object-center'
     return (
       <div className={`relative overflow-hidden bg-ink-900 ${className}`}>
         <img
@@ -30,21 +25,8 @@ export default function ProjectMedia({
           alt=""
           loading="lazy"
           decoding="async"
-          className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${anchor}`}
+          className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] object-left origin-left`}
         />
-      </div>
-    )
-  }
-
-  if (variant === 'wide' && project.diagram) {
-    return (
-      <div className={`relative overflow-hidden bg-ink-900 ${className}`}>
-        <div className="bg-grid absolute inset-0 opacity-50" />
-        <div className="relative grid h-full place-items-center overflow-hidden p-5">
-          <pre className="font-mono text-[9.5px] leading-[2] whitespace-pre text-bone-500 sm:text-[12px]">
-            {project.diagram.join('\n')}
-          </pre>
-        </div>
       </div>
     )
   }

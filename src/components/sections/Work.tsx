@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
-import { projects, type Project } from '../../data/portfolio'
+import type { ProjectMeta } from '../../data/projects'
+import { projects } from '../../pages/projects'
 import { Link } from 'react-router-dom'
 import { Reveal, Section, SectionHeader } from '../primitives'
 import ProjectMedia from '../ProjectMedia'
@@ -10,7 +11,7 @@ import ProjectMedia from '../ProjectMedia'
  * of the card rather than a backdrop. The whole card is one link — a single
  * "View project" affordance instead of a row of competing buttons.
  */
-function FeaturedCard({ project }: { project: Project }) {
+function FeaturedCard({ project }: { project: ProjectMeta }) {
   return (
     <Link
       to={`/projects/${project.id}`}

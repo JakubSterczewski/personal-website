@@ -1,11 +1,11 @@
-import { profile } from '../../data/portfolio'
-import { useDocumentMeta } from '../../lib/meta'
-import Hero from './Hero'
-import Work from './Work'
-import Archive from './Archive'
-import Coursework from './Coursework'
-import About from './About'
-import Contact from './Contact'
+import { profile } from '../data/portfolio'
+import { useDocumentMeta } from '../lib/meta'
+import Hero from '../components/sections/Hero'
+import Work from '../components/sections/Work'
+import Archive from '../components/sections/Archive'
+import Coursework from '../components/sections/Coursework'
+import About from '../components/sections/About'
+import Contact from '../components/sections/Contact'
 
 const TITLE = `${profile.name} — ${profile.role}`
 const DESCRIPTION =

@@ -1,4 +1,4 @@
-import type { Project } from '../data/portfolio'
+import type { ProjectMeta } from '../data/projects'
 
 export const SITE_NAME = 'Jakub Sterczewski'
 
@@ -9,7 +9,7 @@ const FALLBACK_IMAGE = '/thumbs/LYOAIZwsDiQ.jpg'
  * Shared by the app and `scripts/prerender.mjs`, so a crawler and a visitor
  * never see different metadata.
  */
-export function projectMeta(project: Project) {
+export function projectMeta(project: ProjectMeta) {
   return {
     title: `${project.title} — ${SITE_NAME}`,
     description: `${project.hook} Built with ${project.stack.slice(0, 4).join(', ')}.`,

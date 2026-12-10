@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { Info } from 'lucide-react'
-import type { Project } from '../../data/portfolio'
 import { Panel } from '../primitives'
 
 /**
@@ -10,9 +9,6 @@ import { Panel } from '../primitives'
  */
 
 export { Panel }
-
-/** Props every body in `src/projects/` receives. */
-export type ProjectBodyProps = { project: Project }
 
 /** Body text. Several of these stack with the page's own spacing. */
 export function Prose({ children }: { children: ReactNode }) {
@@ -125,18 +121,4 @@ export function Callout({ children }: { children: ReactNode }) {
 /** Two panels side by side from `sm` up, stacked below it. */
 export function Split({ children }: { children: ReactNode }) {
   return <div className="grid gap-5 sm:grid-cols-2">{children}</div>
-}
-
-/** Rendered when a project has no write-up file of its own. */
-export function DefaultBody({ project }: ProjectBodyProps) {
-  return (
-    <>
-      {project.overview && <Prose>{project.overview}</Prose>}
-      {project.highlights && project.highlights.length > 0 && (
-        <Panel title="Engineering notes">
-          <Notes items={project.highlights} />
-        </Panel>
-      )}
-    </>
-  )
 }

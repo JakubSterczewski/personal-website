@@ -1,9 +1,10 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { adjacentProjects, type Project } from '../../data/portfolio'
+import type { ProjectMeta } from '../../data/projects'
+import { adjacentProjects } from '../../pages/projects'
 import TechIcon from '../TechIcon'
 
-function PagerLink({ project, direction }: { project: Project; direction: 'previous' | 'next' }) {
+function PagerLink({ project, direction }: { project: ProjectMeta; direction: 'previous' | 'next' }) {
   const next = direction === 'next'
   const Arrow = next ? ArrowRight : ArrowLeft
   const icon = <TechIcon name={project.stack[0]} size={13} />

@@ -1,16 +1,21 @@
-import { Callout, Panel, Notes, Prose, Split } from '../components/project/body'
+import { Callout, Diagram, Notes, Panel, Prose, Split } from '../../../components/project/body'
+import ProjectPage from '../../../components/project/ProjectPage'
+import meta from './meta'
 
-/**
- * Write-up for /projects/video-generator.
- *
- * The queue is the whole story here, so the notes are grouped by what they
- * protect — durability, throughput, cost — instead of arriving as one flat
- * list. The architecture sketch is already the page's media band, so it is
- * not repeated down here.
- */
-export default function VideoGenerator() {
+export default function VideoGeneratorPage() {
   return (
-    <>
+    <ProjectPage {...meta}>
+      <Diagram
+        lines={[
+          'Browser ──▶ Next.js ──▶ Supabase   (record, status)',
+          '              │',
+          '              └──▶ Redis ◀──▶ Worker ──▶ ElevenLabs  (speech)',
+          '                                 │ ──▶ MuseTalk    (lip-sync)',
+          '                                 │ ──▶ FFmpeg      (MP4 9:16)',
+          '                                 └──▶ Supabase     (files, done)',
+        ]}
+      />
+
       <Prose>
         A Next.js application that generates UGC-style videos end to end: pick or upload an avatar,
         pick an ElevenLabs voice, write the line, and a background worker returns a rendered 9:16
@@ -50,6 +55,6 @@ export default function VideoGenerator() {
         Retries are credit-aware: a retried video reuses the audio already generated, so ElevenLabs
         is never billed twice for the same job.
       </Callout>
-    </>
+    </ProjectPage>
   )
 }

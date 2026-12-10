@@ -12,7 +12,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { projects } from '../src/data/portfolio.ts'
+import { projects } from '../src/pages/projects/index.ts'
 import { projectMeta } from '../src/lib/seo.ts'
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist')

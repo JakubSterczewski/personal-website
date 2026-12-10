@@ -1,11 +1,11 @@
 import { ArrowLeft, Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { Project } from '../../data/portfolio'
+import type { ProjectMeta } from '../../data/projects'
 import { formatPeriod } from '../../lib/period'
 import { availability } from '../links'
 import { OpensExternally, Tag } from '../primitives'
 
-export default function ProjectHeader({ project }: { project: Project }) {
+export default function ProjectHeader({ project }: { project: ProjectMeta }) {
   const links = availability(project).filter((l) => l.href)
 
   return (

@@ -1,14 +1,25 @@
-import { Callout, Panel, Notes, Prose, Split } from '../components/project/body'
+import { Callout, Diagram, Notes, Panel, Prose, Split } from '../../../components/project/body'
+import ProjectPage from '../../../components/project/ProjectPage'
+import meta from './meta'
 
-/**
- * Write-up for /projects/policy-checker.
- *
- * Two separate subjects here — how a request is evaluated, and how the result
- * is stored — so they get a heading each rather than being read as one list.
- */
-export default function PolicyChecker() {
+export default function PolicyCheckerPage() {
   return (
-    <>
+    <ProjectPage {...meta}>
+      <Diagram
+        lines={[
+          'Request ─▶ rule engine ─▶ all matching rules evaluate',
+          '                               │',
+          '            ┌──────────────────┼──────────────────┐',
+          '        REQUIRE_FIELD   REQUIRE_REVIEW          REJECT',
+          '                               │',
+          '                  most severe outcome wins',
+          '                               │',
+          '   approval groups ─▶ finance · CFO · DPO ─▶ all must agree',
+          '                               │',
+          '   snapshot (JSON, frozen)  +  per-rule rows (queryable)',
+        ]}
+      />
+
       <Prose>
         A fullstack Next.js tool that evaluates purchase requests against a configurable policy
         rule set and routes them to the right approvers. Built MVP-first, with every architectural
@@ -47,6 +58,6 @@ export default function PolicyChecker() {
         is already isolated from the UI, so extracting a service later needs no rewrite of the
         business logic.
       </Callout>
-    </>
+    </ProjectPage>
   )
 }

@@ -1,7 +1,8 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { CATEGORY_LABEL, projects, type Category } from '../../data/portfolio'
+import { CATEGORY_LABEL, type Category } from '../../data/projects'
+import { projects } from '../../pages/projects'
 import { EASE, ICON_BUTTON, SECTION_RHYTHM, Section, SectionHeader } from '../primitives'
 import ArchiveRow from './archive/ArchiveRow'
 

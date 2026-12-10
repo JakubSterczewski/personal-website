@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Github } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { Project } from '../../../data/portfolio'
+import type { ProjectMeta } from '../../../data/projects'
 import { formatPeriodShort } from '../../../lib/period'
 import { EASE, ICON_BUTTON } from '../../primitives'
 
@@ -27,7 +27,7 @@ export default function ArchiveRow({
   reveal,
   index,
 }: {
-  project: Project
+  project: ProjectMeta
   /** First paint: rise into view on scroll. Swaps: fade only, nothing moves. */
   reveal: boolean
   index: number

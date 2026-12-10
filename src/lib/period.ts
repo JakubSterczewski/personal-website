@@ -1,4 +1,4 @@
-import type { Project } from '../data/portfolio'
+import type { ProjectMeta } from '../data/projects'
 
 const monthLabel = new Intl.DateTimeFormat('en-US', { month: 'short' })
 
@@ -16,7 +16,7 @@ function label(p: Point) {
 }
 
 /** "Apr 2021 – Present", "2024 – 2025", or just "2025". */
-export function formatPeriod(project: Project): string {
+export function formatPeriod(project: ProjectMeta): string {
   const start = parse(project.startedAt)
   if (!start) return project.startedAt
 
@@ -30,7 +30,7 @@ export function formatPeriod(project: Project): string {
 }
 
 /** Compact form for cards, where "Apr 2021 – Present" is too long. */
-export function formatPeriodShort(project: Project): string {
+export function formatPeriodShort(project: ProjectMeta): string {
   const start = parse(project.startedAt)
   if (!start) return project.startedAt
   if (project.endedAt === 'present') return `${start.year} – Present`

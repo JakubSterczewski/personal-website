@@ -1,8 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom'
 import Root from './components/layout/Root'
-import Home from './components/sections/Home'
-import NotFound from './components/layout/NotFound'
-import ProjectRoute from './components/project/ProjectRoute'
+import Home from './pages/Home'
+import NotFound from './pages/NotFound'
+import { projectRoutes } from './pages/projects/routes'
 
 /**
  * The whole route table. `BASE_URL` lets the site live in a subdirectory (set
@@ -17,7 +17,7 @@ export const router = createBrowserRouter(
       element: <Root />,
       children: [
         { index: true, element: <Home /> },
-        { path: 'projects/:id', element: <ProjectRoute /> },
+        ...projectRoutes,
         { path: '*', element: <NotFound /> },
       ],
     },

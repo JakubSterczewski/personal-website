@@ -1,5 +1,5 @@
 import { ExternalLink, Figma, Github, Lock, Play } from 'lucide-react'
-import type { Project } from '../data/portfolio'
+import type { ProjectMeta } from '../data/projects'
 
 export type Availability = {
   key: string
@@ -9,7 +9,7 @@ export type Availability = {
 }
 
 /** What a project actually offers — drives the card icons and the page buttons. */
-export function availability(project: Project): Availability[] {
+export function availability(project: ProjectMeta): Availability[] {
   const out: Availability[] = []
   if (project.links.youtube)
     out.push({ key: 'youtube', label: 'Watch demo', icon: Play, href: project.links.youtube })
