@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
-import { coursework, profile } from '../data/portfolio'
-import { Reveal, SECTION_RHYTHM, Section, SectionHeader } from './primitives'
-import TechIcon from './TechIcon'
+import { coursework, profile } from '../../data/portfolio'
+import { Reveal, SECTION_RHYTHM, Section, SectionHeader } from '../primitives'
+import TechIcon from '../TechIcon'
 
 /** Hand-picked ceiling — past this the list reads as an index, not a portfolio. */
 const MAX_TILES = 15

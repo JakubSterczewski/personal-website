@@ -7,7 +7,7 @@ import TechIcon, { hasTechIcon } from './TechIcon'
  * Projects with a demo get a real frame from that demo. Projects that have no
  * screen worth showing (infrastructure, queues, APIs) get the shape of the
  * system instead of a stock image — a vertical pipeline in the card's narrow
- * rail (`stages`), and the full ASCII sketch in the wide modal (`diagram`).
+ * rail (`stages`), and the full ASCII sketch on the project page (`diagram`).
  */
 export default function ProjectMedia({
   project,
@@ -15,7 +15,7 @@ export default function ProjectMedia({
   className = '',
 }: {
   project: Project
-  /** 'rail' is the tall narrow column on a card; 'wide' is the modal header. */
+  /** 'rail' is the tall narrow column on a card; 'wide' is the page header. */
   variant?: 'rail' | 'wide'
   className?: string
 }) {

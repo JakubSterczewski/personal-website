@@ -49,7 +49,6 @@ export interface Project {
   /** The engineering substance, same deal as `overview`. Keep each line concrete. */
   highlights?: string[]
   stack: string[]
-  /** First four are shown on the card; the modal lists all of them. */
   links: {
     live?: string
     github?: string
@@ -65,7 +64,7 @@ export interface Project {
    * there is no video). Paths under /public.
    */
   gallery?: string[]
-  /** Wide ASCII architecture sketch, shown in the modal when there is no demo. */
+  /** Wide ASCII architecture sketch, shown when there is no demo video. */
   diagram?: string[]
   /**
    * Narrow vertical form of the same system, for the card's visual rail.
@@ -74,12 +73,7 @@ export interface Project {
   stages?: string[]
 }
 
-/* ------------------------------------------------------------------ */
-/* Projects                                                            */
-/* ------------------------------------------------------------------ */
-
 export const projects: Project[] = [
-  /* ---------------------------- Featured ---------------------------- */
   {
     id: 'video-generator',
     title: 'AI UGC Video Generator',
@@ -89,7 +83,6 @@ export const projects: Project[] = [
     status: 'shipped',
     startedAt: '2025',
     endedAt: 'present',
-    /* Write-up: src/projects/video-generator.tsx */
     stack: [
       'Next.js',
       'TypeScript',
@@ -122,7 +115,6 @@ export const projects: Project[] = [
     featured: true,
     status: 'shipped',
     startedAt: '2025',
-    /* Write-up: src/projects/policy-checker.tsx */
     stack: ['Next.js', 'App Router', 'Server Actions', 'TypeScript', 'Supabase', 'PostgreSQL'],
     links: { github: 'https://github.com/JakubSterczewski/PolicyChecker' },
     diagram: [
@@ -195,7 +187,6 @@ export const projects: Project[] = [
     ],
   },
 
-  /* ---------------------------- Archive ---------------------------- */
   {
     id: 'wardrobe-dashboard',
     title: 'Wardrobe Admin Dashboard',
@@ -482,9 +473,15 @@ export const projects: Project[] = [
   },
 ]
 
-/* ------------------------------------------------------------------ */
-/* University coursework — JakubSterczewski-University organisation    */
-/* ------------------------------------------------------------------ */
+export function findProject(id: string | undefined) {
+  return projects.find((p) => p.id === id)
+}
+
+/** Neighbours in the order the projects appear on the home page. */
+export function adjacentProjects(id: string) {
+  const index = projects.findIndex((p) => p.id === id)
+  return { previous: projects[index - 1] ?? null, next: projects[index + 1] ?? null }
+}
 
 export interface CourseRepo {
   code: string
@@ -549,10 +546,6 @@ export const coursework: CourseRepo[] = [
     url: 'https://github.com/JakubSterczewski-University/PRI',
   },
 ]
-
-/* ------------------------------------------------------------------ */
-/* Profile, skills, education                                          */
-/* ------------------------------------------------------------------ */
 
 export const profile = {
   name: 'Jakub Sterczewski',
@@ -628,22 +621,3 @@ export const certifications = [
   { date: 'Jan 2022', name: 'Microsoft 365 Fundamentals' },
   { date: 'Jun 2021', name: 'Cisco CCNA' },
 ]
-
-/**
- * Contact form endpoint.
- *
- * Create a free access key at https://web3forms.com (it is mailed to the address
- * below) — submissions are then relayed to that inbox with no backend of our own.
- *
- * The key is a public submission identifier, not a secret: it ships inside the
- * client bundle either way. It still reads from the environment first so the repo
- * does not carry it — put it in `.env.local` for `npm run dev`, and in the host's
- * build-time environment for deploys:
- *
- *     VITE_WEB3FORMS_ACCESS_KEY=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
- *
- * With no key the form validates and then tells the visitor to use the email
- * address instead, rather than silently dropping the message.
- */
-export const WEB3FORMS_ACCESS_KEY =
-  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? 'PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE'

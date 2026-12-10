@@ -1,8 +1,8 @@
 import { ArrowUpRight } from 'lucide-react'
-import { projects, type Project } from '../data/portfolio'
+import { projects, type Project } from '../../data/portfolio'
 import { Link } from 'react-router-dom'
-import { Reveal, Section, SectionHeader } from './primitives'
-import ProjectMedia from './ProjectMedia'
+import { Reveal, Section, SectionHeader } from '../primitives'
+import ProjectMedia from '../ProjectMedia'
 
 /**
  * Featured card: title, hook and stack on the left; the project's own visual

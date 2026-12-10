@@ -3,11 +3,7 @@ import { Outlet, ScrollRestoration } from 'react-router-dom'
 import Nav from './Nav'
 import Footer from './Footer'
 
-/**
- * Layout route: everything every page shares. The page itself renders into
- * `<Outlet />`, so the bar and the footer are mounted once and survive
- * navigation instead of being torn down with the route.
- */
+/** Layout route: the bar and the footer mount once and survive navigation. */
 export default function Root() {
   return (
     // `reducedMotion="user"` drops the movement for anyone who asked their
@@ -26,9 +22,8 @@ export default function Root() {
       </div>
       <Footer />
 
-      {/* Restores the scroll position on back/forward, scrolls to the top on a
-          new navigation, and to the element named by the hash when there is
-          one. The custom router this replaced did only the last of the three. */}
+      {/* Restores the scroll position on back/forward, tops on a new
+          navigation, and the hash target when there is one. */}
       <ScrollRestoration />
     </MotionConfig>
   )

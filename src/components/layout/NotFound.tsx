@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { profile } from '../data/portfolio'
-import { useDocumentMeta } from '../lib/meta'
+import { profile } from '../../data/portfolio'
+import { useDocumentMeta } from '../../lib/meta'
 
 export default function NotFound() {
   useDocumentMeta(`Not found — ${profile.name}`, 'This page does not exist.')

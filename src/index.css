@@ -65,22 +65,7 @@
   }
 }
 
-@layer components {
-  /* Thin scrollbar inside the project modal */
-  .scroll-slim {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-ink-700) transparent;
-  }
-  .scroll-slim::-webkit-scrollbar {
-    width: 8px;
-  }
-  .scroll-slim::-webkit-scrollbar-thumb {
-    background: var(--color-ink-700);
-    border-radius: 999px;
-  }
-}
-
-/* Faint engineering grid used behind the hero. Static — no animation, no glow. */
+/* Faint engineering grid behind the hero. */
 .bg-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),

@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
-import Root from './components/Root'
-import Home from './components/Home'
-import NotFound from './components/NotFound'
+import Root from './components/layout/Root'
+import Home from './components/sections/Home'
+import NotFound from './components/layout/NotFound'
 import ProjectRoute from './components/project/ProjectRoute'
 
 /**

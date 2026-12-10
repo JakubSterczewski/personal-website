@@ -30,6 +30,7 @@ import {
   siUnrealengine,
   siVite,
 } from 'simple-icons'
+import { Circle } from 'lucide-react'
 
 type Icon = { path: string }
 
@@ -104,21 +105,9 @@ export default function TechIcon({ name, size = 13 }: { name: string; size?: num
   const icon = resolve(name)
 
   if (!icon) {
-    // Neutral placeholder: a small ring, visually quiet next to real glyphs.
-    return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        aria-hidden
-        className="shrink-0 opacity-70"
-      >
-        <circle cx="12" cy="12" r="7" />
-      </svg>
-    )
+    // Neutral placeholder, kept smaller than a real glyph so it stays quiet
+    // next to one.
+    return <Circle size={Math.round(size * 0.72)} aria-hidden className="shrink-0 opacity-70" />
   }
 
   return (

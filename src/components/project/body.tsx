@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react'
 import { Info } from 'lucide-react'
 import type { Project } from '../../data/portfolio'
+import { Panel } from '../primitives'
 
 /**
- * The building blocks a project write-up composes from. Every page is free to
- * ignore them and write its own markup — these exist so that the ninety per
- * cent case (prose, a titled card, a bullet list, a figure) reads the same on
- * every project without copying class strings around.
+ * The building blocks a project write-up composes from. A page is free to
+ * ignore them and write its own markup; they exist so the common cases read
+ * the same on every project without class strings being copied around.
  */
+
+export { Panel }
 
 /** Props every body in `src/projects/` receives. */
 export type ProjectBodyProps = { project: Project }
@@ -15,26 +17,6 @@ export type ProjectBodyProps = { project: Project }
 /** Body text. Several of these stack with the page's own spacing. */
 export function Prose({ children }: { children: ReactNode }) {
   return <p className="max-w-4xl text-[15.5px] leading-relaxed text-bone-500">{children}</p>
-}
-
-/** Titled card. The default wrapper for anything that is not loose prose. */
-export function Panel({
-  title,
-  children,
-  className = '',
-}: {
-  title: string
-  children: ReactNode
-  className?: string
-}) {
-  return (
-    <section className={`rounded-xl border border-white/8 bg-ink-850 p-6 ${className}`}>
-      <h2 className="mb-5 font-mono text-[11px] tracking-[0.16em] text-bone-600 uppercase">
-        {title}
-      </h2>
-      {children}
-    </section>
-  )
 }
 
 /** Bullet list with the jade markers used across the site. */
@@ -145,12 +127,7 @@ export function Split({ children }: { children: ReactNode }) {
   return <div className="grid gap-5 sm:grid-cols-2">{children}</div>
 }
 
-/**
- * What a project page renders when it has no file of its own in
- * `src/projects/`: the overview paragraph and the highlight list straight from
- * the data record. This is what every page looked like before bodies existed,
- * and it stays the sensible default for a project that needs two sentences.
- */
+/** Rendered when a project has no write-up file of its own. */
 export function DefaultBody({ project }: ProjectBodyProps) {
   return (
     <>

@@ -8,7 +8,7 @@ export type Availability = {
   href?: string
 }
 
-/** What a project actually offers — drives both the card icons and the modal buttons. */
+/** What a project actually offers — drives the card icons and the page buttons. */
 export function availability(project: Project): Availability[] {
   const out: Availability[] = []
   if (project.links.youtube)

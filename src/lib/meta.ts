@@ -2,10 +2,8 @@ import { useEffect } from 'react'
 
 /**
  * Keeps the tab title and the social meta tags in step with the current route.
- *
- * `scripts/prerender.mjs` writes the same values into the static HTML, so a
- * crawler sees them before any JavaScript runs; this only covers what changes
- * once the app has taken over and the visitor navigates client-side.
+ * The static HTML already carries them for crawlers; this covers client-side
+ * navigation.
  */
 export function useDocumentMeta(title: string, description: string) {
   useEffect(() => {

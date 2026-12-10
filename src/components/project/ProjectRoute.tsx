@@ -1,9 +1,10 @@
 import { Suspense } from 'react'
 import { useParams } from 'react-router-dom'
-import { projects, type Project } from '../../data/portfolio'
+import { findProject, type Project } from '../../data/portfolio'
 import { useDocumentMeta } from '../../lib/meta'
+import { projectMeta } from '../../lib/seo'
 import { projectBodies } from '../../projects'
-import NotFound from '../NotFound'
+import NotFound from '../layout/NotFound'
 import { DefaultBody } from './body'
 import ProjectLayout from './ProjectLayout'
 
@@ -13,10 +14,8 @@ function BodyFallback() {
 }
 
 function ProjectView({ project }: { project: Project }) {
-  useDocumentMeta(
-    `${project.title} — Jakub Sterczewski`,
-    `${project.hook} Built with ${project.stack.slice(0, 4).join(', ')}.`,
-  )
+  const meta = projectMeta(project)
+  useDocumentMeta(meta.title, meta.description)
 
   const Body = projectBodies[project.id]
 
@@ -40,7 +39,7 @@ function ProjectView({ project }: { project: Project }) {
  */
 export default function ProjectRoute() {
   const { id } = useParams()
-  const project = projects.find((p) => p.id === id)
+  const project = findProject(id)
 
   if (!project) return <NotFound />
   // Keyed so switching projects remounts the page state (open lightbox, scroll

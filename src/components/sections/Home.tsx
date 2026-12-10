@@ -1,5 +1,5 @@
-import { profile } from '../data/portfolio'
-import { useDocumentMeta } from '../lib/meta'
+import { profile } from '../../data/portfolio'
+import { useDocumentMeta } from '../../lib/meta'
 import Hero from './Hero'
 import Work from './Work'
 import Archive from './Archive'

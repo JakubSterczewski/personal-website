@@ -1,28 +1,6 @@
 import { Award, GraduationCap, Layers } from 'lucide-react'
-import { certifications, education, skillGroups } from '../data/portfolio'
-import { Reveal, SECTION_RHYTHM, Section, SectionHeader, Tag } from './primitives'
-
-function Card({
-  title,
-  icon: Icon,
-  children,
-  className = '',
-}: {
-  title: string
-  icon?: typeof Award
-  children: React.ReactNode
-  className?: string
-}) {
-  return (
-    <div className={`rounded-xl border border-white/8 bg-ink-850 p-6 ${className}`}>
-      <h3 className="mb-5 flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-bone-600 uppercase">
-        {Icon && <Icon size={13} className="text-jade-500" />}
-        {title}
-      </h3>
-      {children}
-    </div>
-  )
-}
+import { certifications, education, skillGroups } from '../../data/portfolio'
+import { Panel, Reveal, SECTION_RHYTHM, Section, SectionHeader, Tag } from '../primitives'
 
 /**
  * The stack on the left, the paper trail on the right. Languages and the full
@@ -38,7 +16,7 @@ export default function About() {
 
       <div className="grid items-start gap-4 lg:grid-cols-3">
         <Reveal className="lg:col-span-2">
-          <Card title="Technologies" icon={Layers} className="h-full">
+          <Panel level={3} title="Technologies" icon={<Layers size={13} className="text-jade-500" />} className="h-full">
             <div className="space-y-6">
               {skillGroups.map((g) => (
                 <div key={g.label}>
@@ -51,12 +29,12 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </Card>
+          </Panel>
         </Reveal>
 
         <div className="grid gap-4">
           <Reveal delay={0.05}>
-            <Card title="Education" icon={GraduationCap}>
+            <Panel level={3} title="Education" icon={<GraduationCap size={13} className="text-jade-500" />}>
               <ol className="space-y-5">
                 {education.map((e) => (
                   <li key={e.school} className="border-l border-white/10 pl-4">
@@ -70,11 +48,11 @@ export default function About() {
                   </li>
                 ))}
               </ol>
-            </Card>
+            </Panel>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <Card title="Certifications" icon={Award}>
+            <Panel level={3} title="Certifications" icon={<Award size={13} className="text-jade-500" />}>
               <ul>
                 {certifications.map((c) => (
                   <li
@@ -88,7 +66,7 @@ export default function About() {
                   </li>
                 ))}
               </ul>
-            </Card>
+            </Panel>
           </Reveal>
         </div>
       </div>
