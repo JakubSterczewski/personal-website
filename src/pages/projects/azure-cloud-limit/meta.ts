@@ -12,7 +12,6 @@ const meta: ProjectMeta = {
     'PHP',
   ],
   links: {},
-  privateSource: true,
 }
 
 export default meta

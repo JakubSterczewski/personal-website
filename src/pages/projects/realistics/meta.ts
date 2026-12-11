@@ -6,14 +6,13 @@ const meta: ProjectMeta = {
   hook: 'Commissioned UEFN map with Verse scripting that works around engine-level state loss between rounds.',
   category: 'gamedev',
   startedAt: '2024',
-  context: 'Commission',
+  context: 'Client work',
   stack: [
     'UEFN',
     'Verse',
     'Level Design',
   ],
   links: {},
-  privateSource: true,
 }
 
 export default meta

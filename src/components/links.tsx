@@ -1,14 +1,14 @@
-import { ExternalLink, Figma, Github, Lock, Play } from 'lucide-react'
+import { ExternalLink, Figma, Github, Play } from 'lucide-react'
 import type { ProjectMeta } from '../data/projects'
 
 export type Availability = {
   key: string
   label: string
   icon: typeof Github
-  href?: string
+  href: string
 }
 
-/** What a project actually offers — drives the card icons and the page buttons. */
+/** The places a project can be visited — one button each in the page header. */
 export function availability(project: ProjectMeta): Availability[] {
   const out: Availability[] = []
   if (project.links.youtube)
@@ -19,8 +19,6 @@ export function availability(project: ProjectMeta): Availability[] {
     out.push({ key: 'github', label: 'Source code', icon: Github, href: project.links.github })
   if (project.links.figma)
     out.push({ key: 'figma', label: 'Figma design', icon: Figma, href: project.links.figma })
-  if (!project.links.github && project.privateSource)
-    out.push({ key: 'private', label: 'Private source', icon: Lock })
   return out
 }
 

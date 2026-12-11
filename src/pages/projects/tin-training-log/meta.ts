@@ -13,7 +13,6 @@ const meta: ProjectMeta = {
     'JavaScript',
   ],
   links: {},
-  privateSource: true,
 }
 
 export default meta

@@ -11,7 +11,6 @@ const meta: ProjectMeta = {
     'Verse',
   ],
   links: {},
-  privateSource: true,
 }
 
 export default meta

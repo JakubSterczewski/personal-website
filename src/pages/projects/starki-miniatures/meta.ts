@@ -7,7 +7,7 @@ const meta: ProjectMeta = {
   category: 'web',
   startedAt: '2021-04',
   endedAt: 'present',
-  context: 'Commercial',
+  context: 'Client work',
   stack: [
     'HTML',
     'CSS',
@@ -18,7 +18,6 @@ const meta: ProjectMeta = {
   links: {
     live: 'https://starkiminiatures.com/',
   },
-  privateSource: true,
   images: [
     '/shots/starki-miniatures.jpg',
   ],

@@ -17,7 +17,6 @@ const meta: ProjectMeta = {
     'Auto Scaling',
   ],
   links: {},
-  privateSource: true,
 }
 
 export default meta

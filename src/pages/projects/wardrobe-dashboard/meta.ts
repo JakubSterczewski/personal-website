@@ -14,7 +14,6 @@ const meta: ProjectMeta = {
     'PostgreSQL RLS',
   ],
   links: {},
-  privateSource: true,
 }
 
 export default meta

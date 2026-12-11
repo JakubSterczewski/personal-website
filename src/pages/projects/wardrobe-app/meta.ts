@@ -20,7 +20,6 @@ const meta: ProjectMeta = {
     youtube: 'https://www.youtube.com/watch?v=LYOAIZwsDiQ',
     figma: 'https://www.figma.com/design/2Yv2WxL7ICoVkFd4m2LOzE/Untitled?node-id=0-1&t=28jKpwNNg01pmE3S-1',
   },
-  privateSource: true,
   images: [
     '/thumbs/LYOAIZwsDiQ.jpg',
   ],

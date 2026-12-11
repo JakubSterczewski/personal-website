@@ -16,7 +16,6 @@ const meta: ProjectMeta = {
   links: {
     youtube: 'https://www.youtube.com/watch?v=8v6zEjyLdSI',
   },
-  privateSource: true,
   images: [
     '/thumbs/8v6zEjyLdSI.jpg',
   ],

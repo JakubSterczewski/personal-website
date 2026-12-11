@@ -1,12 +1,25 @@
-import { ArrowLeft, Lock } from 'lucide-react'
+import { ArrowLeft, Briefcase, Lock, User } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { ProjectMeta } from '../../data/projects'
 import { formatPeriod } from '../../lib/period'
 import { availability } from '../links'
 import { OpensExternally, Tag } from '../primitives'
 
+/**
+ * Static chip for a fact about the project. Deliberately not styled like the
+ * link buttons next to it — dashed and muted, so nobody tries to click it.
+ */
+function Fact({ icon: Icon, children }: { icon: typeof Lock; children: string }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-lg border border-dashed border-white/10 px-3.5 py-2 font-mono text-[12px] text-bone-600">
+      <Icon size={13} />
+      {children}
+    </span>
+  )
+}
+
 export default function ProjectHeader({ project }: { project: ProjectMeta }) {
-  const links = availability(project).filter((l) => l.href)
+  const links = availability(project)
 
   return (
     <>
@@ -35,32 +48,31 @@ export default function ProjectHeader({ project }: { project: ProjectMeta }) {
       </div>
 
       {/* The links sit here, where people look for them, rather than at the
-          bottom of the page. */}
-      {(links.length > 0 || project.privateSource) && (
-        <div className="mt-6 flex flex-wrap items-center gap-2">
-          {links.map(({ key, label, icon: Icon, href }) => (
-            <a
-              key={key}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[13.5px] font-medium text-bone-100 transition-colors hover:border-white/22 hover:bg-white/[0.08]"
-            >
-              <Icon size={14} className="text-jade-400" />
-              {label}
-              <OpensExternally size={13} />
-            </a>
-          ))}
-          {!project.links.github && project.privateSource && (
-            <span className="inline-flex items-center gap-2 rounded-lg border border-dashed border-white/10 px-3.5 py-2 font-mono text-[12px] text-bone-600">
-              <Lock size={13} />
-              {project.context === 'Commission' || project.context === 'Commercial'
-                ? "Client's source"
-                : 'Private source'}
-            </span>
-          )}
-        </div>
-      )}
+          bottom of the page. The two chips after them answer the questions the
+          links leave open: can I read the code, and who was this built for.
+          They are independent — a commission can be public, a personal project
+          can be closed — so neither chip looks at the other's field. */}
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        {links.map(({ key, label, icon: Icon, href }) => (
+          <a
+            key={key}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[13.5px] font-medium text-bone-100 transition-colors hover:border-white/22 hover:bg-white/[0.08]"
+          >
+            <Icon size={14} className="text-jade-400" />
+            {label}
+            <OpensExternally size={13} />
+          </a>
+        ))}
+        {!project.links.github && <Fact icon={Lock}>Private source</Fact>}
+        {project.context ? (
+          <Fact icon={Briefcase}>Client work</Fact>
+        ) : (
+          <Fact icon={User}>Personal project</Fact>
+        )}
+      </div>
     </>
   )
 }

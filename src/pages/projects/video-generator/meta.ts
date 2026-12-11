@@ -21,7 +21,6 @@ const meta: ProjectMeta = {
     'pm2',
   ],
   links: {},
-  privateSource: true,
 }
 
 export default meta

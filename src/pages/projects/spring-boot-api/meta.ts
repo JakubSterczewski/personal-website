@@ -13,7 +13,6 @@ const meta: ProjectMeta = {
     'REST',
   ],
   links: {},
-  privateSource: true,
 }
 
 export default meta

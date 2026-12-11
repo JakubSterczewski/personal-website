@@ -17,7 +17,6 @@ const meta: ProjectMeta = {
   links: {
     youtube: 'https://www.youtube.com/watch?v=qVXCRP3UDl8',
   },
-  privateSource: true,
   images: [
     '/thumbs/qVXCRP3UDl8.jpg',
     '/shots/country-hide-and-seek-1.jpg',

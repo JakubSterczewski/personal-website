@@ -7,7 +7,7 @@ const meta: ProjectMeta = {
   category: 'web',
   startedAt: '2021-11',
   endedAt: '2022-04',
-  context: 'Commercial',
+  context: 'Client work',
   stack: [
     'HTML',
     'CSS',
