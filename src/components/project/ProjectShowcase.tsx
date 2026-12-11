@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import type { ProjectMeta } from "../../data/projects";
 import { youtubeId } from "../links";
+import Shot from "../Shot";
 import Lightbox from "./Lightbox";
 
 /** Demo video or lead screenshot, plus the stills under it. */
@@ -33,9 +34,12 @@ export default function ProjectShowcase({ project }: { project: ProjectMeta }) {
               />
             </div>
           ) : (
-            <img
+            <Shot
               src={lead!}
               alt={`${project.title} screenshot`}
+              // Full content width, which the layout caps around 1100 px.
+              sizes="(min-width: 1152px) 1100px, 100vw"
+              eager
               className="aspect-video w-full object-cover"
             />
           )}
@@ -51,11 +55,11 @@ export default function ProjectShowcase({ project }: { project: ProjectMeta }) {
               aria-label={`Open screenshot ${i + 1}`}
               className="group block overflow-hidden rounded-xl border border-white/8 bg-ink-900 transition-colors hover:border-white/18"
             >
-              <img
+              <Shot
                 src={src}
                 alt={`${project.title} screenshot`}
-                loading="lazy"
-                decoding="async"
+                // One, two or three across depending on the breakpoint.
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
             </button>

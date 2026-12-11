@@ -1,6 +1,41 @@
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
+
+/**
+ * The two faces, latin only.
+ *
+ * The packages' own stylesheets declare seven subsets each -- cyrillic,
+ * greek, vietnamese and so on. `unicode-range` means a browser never
+ * downloads the ones it has no glyphs for, so those were costing nothing in
+ * bandwidth, but they still shipped ten woff2 files into the image for
+ * nothing: the entire site needs exactly three characters outside ASCII
+ * (`·`, `–`, `©`) and latin covers all three.
+ *
+ * Declared here rather than imported so the ranges stay visible. If the copy
+ * ever gains Polish diacritics, add latin-ext from the same package.
+ */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
@@ -78,4 +113,30 @@
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 64px 64px;
+}
+
+/**
+ * Entrance animation for content that is already on screen when the page
+ * loads. See lib/motion.ts: those components ship settled in the prerendered
+ * HTML and carry this class, so the fade starts with the first paint instead
+ * of waiting for the bundle to parse. Framer Motion takes over afterwards.
+ *
+ * The timings come from each component's own `transition` prop, so the
+ * result matches what it asked Framer for. The reduced-motion block above
+ * already neutralises this, as it does every other animation on the page.
+ */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-y, 0px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-enter {
+  animation: enter var(--enter-duration, 0.5s) cubic-bezier(0.22, 1, 0.36, 1)
+    var(--enter-delay, 0s) both;
 }

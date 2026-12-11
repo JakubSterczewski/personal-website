@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion } from "../../lib/motion";
 import { Link } from 'react-router-dom'
 import { EASE } from '../primitives'
 import SocialLinks from './SocialLinks'

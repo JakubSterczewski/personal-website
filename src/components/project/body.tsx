@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Info } from 'lucide-react'
 import { Panel } from '../primitives'
+import Shot from '../Shot'
 
 /**
  * The building blocks a project write-up composes from. A page is free to
@@ -71,11 +72,11 @@ export function Figure({
 }) {
   return (
     <figure>
-      <img
+      <Shot
         src={src}
         alt={alt}
-        loading="lazy"
-        decoding="async"
+        // Inside the write-up column, which tops out around 800 px.
+        sizes="(min-width: 896px) 800px, 100vw"
         className="w-full rounded-xl border border-white/8 object-cover"
       />
       {caption && (

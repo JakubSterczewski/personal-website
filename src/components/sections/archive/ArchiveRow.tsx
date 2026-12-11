@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "../../../lib/motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { ProjectMeta } from "../../../data/projects";

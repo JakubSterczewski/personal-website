@@ -1,10 +1,20 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { RouterProvider } from 'react-router-dom'
+import { hydrateRoot } from 'react-dom/client'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './index.css'
-import { router } from './routes'
+import { routes } from './routes'
 
-createRoot(document.getElementById('root')!).render(
+// `BASE_URL` lets the site live in a subdirectory (set `base` in
+// vite.config.ts) without any route knowing about it.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
+const router = createBrowserRouter(routes, { basename })
+
+// hydrateRoot, not createRoot: the markup is already on the page, written by
+// scripts/prerender.mjs. createRoot would discard it and rebuild from
+// scratch, which is the delay prerendering exists to remove.
+hydrateRoot(
+  document.getElementById('root')!,
   <StrictMode>
     <RouterProvider router={router} />
   </StrictMode>,

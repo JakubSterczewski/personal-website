@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { ProjectMeta } from "../../data/projects";
 import { projects } from "../../pages/projects";
 import { Link } from "react-router-dom";
+import Shot from "../Shot";
 import { Reveal, Section, SectionHeader } from "../primitives";
 
 /**
@@ -53,11 +54,12 @@ function FeaturedCard({ project }: { project: ProjectMeta }) {
             className="pointer-events-none absolute top-1/2 left-1/2 h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-jade-500/20 blur-[48px]"
           />
           <div className="absolute inset-y-6 right-[-3.5rem] left-0 overflow-hidden rounded-lg border border-white/10 bg-ink-900 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-            <img
+            <Shot
               src={shot}
               alt=""
-              loading="lazy"
-              decoding="async"
+              // The frame is hidden below `sm` and takes 40% of the row above
+              // it, so a phone never needs more than the smallest variant.
+              sizes="(min-width: 640px) 45vw, 1px"
               className="h-full w-full origin-left object-cover object-left"
             />
           </div>

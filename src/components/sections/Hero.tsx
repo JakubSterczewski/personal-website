@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "../../lib/motion";
 import { profile } from "../../data/portfolio";
 import { Link } from "react-router-dom";
 import InteractiveGrid from "../InteractiveGrid";

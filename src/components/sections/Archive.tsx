@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion } from "../../lib/motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CATEGORY_LABEL, type Category } from "../../data/projects";
 import { projects } from "../../pages/projects";

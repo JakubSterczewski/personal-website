@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { motion } from "../../../lib/motion";
 import { AlertCircle, ArrowRight, Check, Loader2 } from "lucide-react";
 import { profile } from "../../../data/portfolio";
 import { WEB3FORMS_ACCESS_KEY, hasContactFormKey } from "../../../data/contact";
