@@ -1,23 +1,23 @@
-import { Github, Linkedin } from 'lucide-react'
-import { profile } from '../../data/portfolio'
+import { Github, Linkedin } from "lucide-react";
+import { profile } from "../../data/portfolio";
 
 const NETWORKS = [
-  { href: profile.github, label: 'GitHub', Icon: Github },
-  { href: profile.linkedin, label: 'LinkedIn', Icon: Linkedin },
-]
+  { href: profile.github, label: "GitHub", Icon: Github },
+  { href: profile.linkedin, label: "LinkedIn", Icon: Linkedin },
+];
 
 /**
  * The two profile links, as bare icons in the bar and as labelled buttons in
- * the mobile sheet — where the bar hides them.
+ * the mobile sheet - where the bar hides them.
  */
 export default function SocialLinks({
   size,
   className,
   labelled = false,
 }: {
-  size: number
-  className: string
-  labelled?: boolean
+  size: number;
+  className: string;
+  labelled?: boolean;
 }) {
   return (
     <>
@@ -35,5 +35,5 @@ export default function SocialLinks({
         </a>
       ))}
     </>
-  )
+  );
 }

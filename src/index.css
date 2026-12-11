@@ -1,12 +1,13 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
-@import 'tailwindcss';
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
-  /* Surfaces — near-black, warm-neutral rather than blue-grey */
+  /* Surfaces - near-black, warm-neutral rather than blue-grey */
   --color-ink-950: #09090b;
   --color-ink-900: #0d0d10;
   --color-ink-850: #111113;
@@ -19,7 +20,7 @@
   --color-bone-500: #8a8a87;
   --color-bone-600: #6a6a68;
 
-  /* Accent — muted jade. Deliberately not the default AI indigo/violet. */
+  /* Accent - muted jade. Deliberately not the default AI indigo/violet. */
   --color-jade-400: #5fd3a4;
   --color-jade-500: #35a47a;
   --color-jade-600: #28805f;
@@ -36,11 +37,17 @@
     background-color: var(--color-ink-950);
     color: var(--color-bone-300);
     font-family: var(--font-sans);
-    font-feature-settings: 'cv05' 1, 'ss03' 1;
+    font-feature-settings:
+      "cv05" 1,
+      "ss03" 1;
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-jade-500) 35%, transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--color-jade-500) 35%,
+      transparent
+    );
     color: var(--color-bone-100);
   }
 

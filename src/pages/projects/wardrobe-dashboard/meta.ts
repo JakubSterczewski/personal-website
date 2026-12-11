@@ -1,19 +1,13 @@
-import type { ProjectMeta } from '../../../data/projects'
+import type { ProjectMeta } from "../../../data/projects";
 
 const meta: ProjectMeta = {
-  id: 'wardrobe-dashboard',
-  title: 'Wardrobe Admin Dashboard',
-  hook: 'Backend-free catalogue panel for the Wardrobe app, where the database — not React — enforces access.',
-  category: 'web',
-  startedAt: '2025',
-  stack: [
-    'React 19',
-    'TypeScript',
-    'Vite',
-    'Supabase',
-    'PostgreSQL RLS',
-  ],
+  id: "wardrobe-dashboard",
+  title: "Wardrobe Admin Dashboard",
+  hook: "Backend-free catalogue panel for the Wardrobe app, where the database - not React - enforces access.",
+  category: "web",
+  startedAt: "2025",
+  stack: ["React 19", "TypeScript", "Vite", "Supabase", "PostgreSQL RLS"],
   links: {},
-}
+};
 
-export default meta
+export default meta;

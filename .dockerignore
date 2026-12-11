@@ -1,0 +1,18 @@
+# Keeping node_modules out is not just about build-context size: the image
+# installs its own with `npm ci`, and copying a Windows-built tree over it
+# would replace Linux binaries with ones that cannot run.
+node_modules
+dist
+tsconfig.tsbuildinfo
+
+.git
+.github
+.claude
+
+# Real keys never belong in an image layer. The build takes the access key as
+# a build argument instead; .env.example stays, it documents the variable.
+.env
+.env.*
+!.env.example
+
+README.md

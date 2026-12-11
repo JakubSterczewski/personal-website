@@ -1,18 +1,18 @@
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Github } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import type { ProjectMeta } from '../../../data/projects'
-import { formatPeriodShort } from '../../../lib/period'
-import { EASE, ICON_BUTTON } from '../../primitives'
+import { motion } from "framer-motion";
+import { ArrowUpRight, Github } from "lucide-react";
+import { Link } from "react-router-dom";
+import type { ProjectMeta } from "../../../data/projects";
+import { formatPeriodShort } from "../../../lib/period";
+import { EASE, ICON_BUTTON } from "../../primitives";
 
-/** Live pill with a pulsing dot — the only badge an archive card carries. */
+/** Live pill with a pulsing dot - the only badge an archive card carries. */
 export function LiveDot() {
   return (
     <span className="relative flex h-1.5 w-1.5">
       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-jade-400 opacity-70" />
       <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-jade-400" />
     </span>
-  )
+  );
 }
 
 /**
@@ -27,40 +27,44 @@ export default function ArchiveRow({
   reveal,
   index,
 }: {
-  project: ProjectMeta
+  project: ProjectMeta;
   /** First paint: rise into view on scroll. Swaps: fade only, nothing moves. */
-  reveal: boolean
-  index: number
+  reveal: boolean;
+  index: number;
 }) {
-  const { github, live } = project.links
+  const { github, live } = project.links;
 
   const motionProps = reveal
     ? {
         initial: { opacity: 0, y: 14 },
         whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: '-60px' },
+        viewport: { once: true, margin: "-60px" },
         transition: { duration: 0.45, delay: (index % 3) * 0.06, ease: EASE },
       }
     : {
         initial: { opacity: 0 },
         animate: { opacity: 1 },
         transition: { duration: 0.22, ease: EASE },
-      }
+      };
 
   return (
     <motion.div {...motionProps} className="group relative h-full">
       <div className="flex h-full flex-col rounded-lg border border-white/8 bg-ink-850/60 p-5 transition-colors duration-300 group-hover:border-white/18 group-hover:bg-ink-850">
         <div className="flex items-baseline justify-between gap-4">
-          <h3 className="text-[15px] font-medium tracking-tight text-bone-100">{project.title}</h3>
+          <h3 className="text-[15px] font-medium tracking-tight text-bone-100">
+            {project.title}
+          </h3>
           <span className="shrink-0 font-mono text-[11px] whitespace-nowrap text-bone-600">
             {formatPeriodShort(project)}
           </span>
         </div>
 
-        <p className="mt-2 text-[13.5px] leading-relaxed text-bone-500">{project.hook}</p>
+        <p className="mt-2 text-[13.5px] leading-relaxed text-bone-500">
+          {project.hook}
+        </p>
 
         <p className="mt-3.5 font-mono text-[10.5px] leading-relaxed tracking-tight text-bone-600">
-          {project.stack.slice(0, 5).join(' · ')}
+          {project.stack.slice(0, 5).join(" · ")}
         </p>
 
         {/* The pt here is the gap above the rule; the inner pt matches it below,
@@ -82,7 +86,7 @@ export default function ArchiveRow({
                     href={github}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`${project.title} — source code on GitHub`}
+                    aria-label={`${project.title} - source code on GitHub`}
                     className={`${ICON_BUTTON} grid h-7 w-7 text-bone-500`}
                   >
                     <Github size={15} />
@@ -106,7 +110,7 @@ export default function ArchiveRow({
         </div>
       </div>
 
-      {/* Covering link — under the action anchors above, over everything else. */}
+      {/* Covering link - under the action anchors above, over everything else. */}
       <Link
         to={`/projects/${project.id}`}
         aria-label={project.title}
@@ -115,5 +119,5 @@ export default function ArchiveRow({
         <span className="sr-only">{project.title}</span>
       </Link>
     </motion.div>
-  )
+  );
 }

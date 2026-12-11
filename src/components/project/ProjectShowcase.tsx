@@ -1,20 +1,20 @@
-import { useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
-import type { ProjectMeta } from '../../data/projects'
-import { youtubeId } from '../links'
-import Lightbox from './Lightbox'
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import type { ProjectMeta } from "../../data/projects";
+import { youtubeId } from "../links";
+import Lightbox from "./Lightbox";
 
 /** Demo video or lead screenshot, plus the stills under it. */
 export default function ProjectShowcase({ project }: { project: ProjectMeta }) {
-  const [openShot, setOpenShot] = useState<number | null>(null)
+  const [openShot, setOpenShot] = useState<number | null>(null);
 
-  const video = project.links.youtube ? youtubeId(project.links.youtube) : null
-  const images = project.images ?? []
+  const video = project.links.youtube ? youtubeId(project.links.youtube) : null;
+  const images = project.images ?? [];
   // The first screenshot is the project's face: the demo stands in for it when
   // there is one, otherwise it leads the page. Either way the stills below
   // start from the second one, so nothing is shown twice.
-  const lead = video ? null : (images[0] ?? null)
-  const gallery = images.slice(1)
+  const lead = video ? null : (images[0] ?? null);
+  const gallery = images.slice(1);
 
   return (
     <>
@@ -27,7 +27,7 @@ export default function ProjectShowcase({ project }: { project: ProjectMeta }) {
               <iframe
                 className="h-full w-full"
                 src={`https://www.youtube-nocookie.com/embed/${video}?rel=0`}
-                title={`${project.title} — demo`}
+                title={`${project.title} - demo`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
@@ -72,12 +72,14 @@ export default function ProjectShowcase({ project }: { project: ProjectMeta }) {
             onClose={() => setOpenShot(null)}
             onStep={(delta) =>
               setOpenShot((current) =>
-                current === null ? current : (current + delta + gallery.length) % gallery.length,
+                current === null
+                  ? current
+                  : (current + delta + gallery.length) % gallery.length,
               )
             }
           />
         )}
       </AnimatePresence>
     </>
-  )
+  );
 }

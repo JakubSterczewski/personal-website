@@ -1,30 +1,30 @@
-import { motion } from 'framer-motion'
-import { profile } from '../../data/portfolio'
-import { Link } from 'react-router-dom'
-import InteractiveGrid from '../InteractiveGrid'
-import TechIcon from '../TechIcon'
+import { motion } from "framer-motion";
+import { profile } from "../../data/portfolio";
+import { Link } from "react-router-dom";
+import InteractiveGrid from "../InteractiveGrid";
+import TechIcon from "../TechIcon";
 
 const MARKS = [
-  'React',
-  'TypeScript',
-  'React Native',
-  'Next.js',
-  'UEFN / Verse',
-  'Java',
-  'C++',
-  'PostgreSQL',
-  'Terraform',
-  'Figma',
-]
+  "React",
+  "TypeScript",
+  "React Native",
+  "Next.js",
+  "UEFN / Verse",
+  "Java",
+  "C++",
+  "PostgreSQL",
+  "Terraform",
+  "Figma",
+];
 
-const ease = [0.22, 1, 0.36, 1] as const
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   // The accent word is coloured in place; if it ever stops matching the
   // headline, the sentence still renders whole.
-  const parts = profile.headline.split(profile.headlineAccent)
-  const matched = parts.length === 2
-  const [before, after] = matched ? parts : [profile.headline, '']
+  const parts = profile.headline.split(profile.headlineAccent);
+  const matched = parts.length === 2;
+  const [before, after] = matched ? parts : [profile.headline, ""];
 
   return (
     // Nearly a full viewport, so the first screen is the hero alone and the
@@ -35,7 +35,7 @@ export default function Hero() {
     >
       <InteractiveGrid />
 
-      {/* Jade wash behind the headline — the same accent the cards carry. */}
+      {/* Jade wash behind the headline - the same accent the cards carry. */}
       <div
         aria-hidden
         className="pointer-events-none absolute top-1/2 left-1/2 h-[26rem] w-[46rem] max-w-[90vw] -translate-x-1/2 -translate-y-[60%] rounded-full bg-jade-500/10 blur-[110px]"
@@ -48,7 +48,8 @@ export default function Hero() {
           transition={{ duration: 0.5, ease }}
           className="font-mono text-xs tracking-[0.2em] text-bone-600 uppercase"
         >
-          {profile.role} <span className="text-jade-500">·</span> {profile.location}
+          {profile.role} <span className="text-jade-500">·</span>{" "}
+          {profile.location}
         </motion.p>
 
         {/* `text-balance` keeps the two lines roughly even instead of leaving
@@ -60,7 +61,9 @@ export default function Hero() {
           className="mx-auto mt-4 max-w-5xl text-[2.9rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-bone-100 sm:text-6xl lg:text-[4.75rem] xl:text-[5.6rem]"
         >
           {before}
-          {matched && <span className="text-jade-400">{profile.headlineAccent}</span>}
+          {matched && (
+            <span className="text-jade-400">{profile.headlineAccent}</span>
+          )}
           {after}
         </motion.h1>
 
@@ -109,11 +112,13 @@ export default function Hero() {
               <span className="text-bone-300">
                 <TechIcon name={m} size={14} />
               </span>
-              <span className="font-mono text-[11.5px] tracking-tight text-bone-500">{m}</span>
+              <span className="font-mono text-[11.5px] tracking-tight text-bone-500">
+                {m}
+              </span>
             </li>
           ))}
         </motion.ul>
       </div>
     </section>
-  )
+  );
 }

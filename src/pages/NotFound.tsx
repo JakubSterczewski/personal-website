@@ -1,13 +1,15 @@
-import { Link } from 'react-router-dom'
-import { profile } from '../data/portfolio'
-import { useDocumentMeta } from '../lib/meta'
+import { Link } from "react-router-dom";
+import { profile } from "../data/portfolio";
+import { useDocumentMeta } from "../lib/meta";
 
 export default function NotFound() {
-  useDocumentMeta(`Not found — ${profile.name}`, 'This page does not exist.')
+  useDocumentMeta(`Not found - ${profile.name}`, "This page does not exist.");
   return (
     <main className="grid min-h-[70vh] place-items-center px-6 text-center">
       <div>
-        <p className="font-mono text-xs tracking-[0.2em] text-jade-500 uppercase">404</p>
+        <p className="font-mono text-xs tracking-[0.2em] text-jade-500 uppercase">
+          404
+        </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-bone-100">
           That page does not exist
         </h1>
@@ -19,5 +21,5 @@ export default function NotFound() {
         </Link>
       </div>
     </main>
-  )
+  );
 }

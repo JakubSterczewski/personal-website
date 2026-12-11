@@ -1,18 +1,18 @@
-import { ArrowUpRight } from 'lucide-react'
-import type { ProjectMeta } from '../../data/projects'
-import { projects } from '../../pages/projects'
-import { Link } from 'react-router-dom'
-import { Reveal, Section, SectionHeader } from '../primitives'
+import { ArrowUpRight } from "lucide-react";
+import type { ProjectMeta } from "../../data/projects";
+import { projects } from "../../pages/projects";
+import { Link } from "react-router-dom";
+import { Reveal, Section, SectionHeader } from "../primitives";
 
 /**
  * Featured card: title, hook and stack on the left; the project's first
  * screenshot framed on the right, bleeding off the card's edge so it reads as
  * part of the card rather than a backdrop. A project with no screenshot gets
- * no frame — the copy takes the whole card instead of a placeholder. The whole
+ * no frame - the copy takes the whole card instead of a placeholder. The whole
  * card is one link, a single "View project" affordance.
  */
 function FeaturedCard({ project }: { project: ProjectMeta }) {
-  const shot = project.images?.[0]
+  const shot = project.images?.[0];
 
   return (
     <Link
@@ -25,10 +25,12 @@ function FeaturedCard({ project }: { project: ProjectMeta }) {
           {project.title}
         </h3>
 
-        <p className="mt-3 text-sm leading-relaxed text-bone-500">{project.hook}</p>
+        <p className="mt-3 text-sm leading-relaxed text-bone-500">
+          {project.hook}
+        </p>
 
         <p className="mt-5 font-mono text-[11.5px] leading-relaxed tracking-tight text-bone-600">
-          {project.stack.slice(0, 5).join(' · ')}
+          {project.stack.slice(0, 5).join(" · ")}
         </p>
 
         <div className="mt-auto pt-8">
@@ -45,7 +47,7 @@ function FeaturedCard({ project }: { project: ProjectMeta }) {
       {/* Hidden on narrow cards too, where it would squeeze the copy. */}
       {shot && (
         <div className="relative hidden w-[40%] shrink-0 sm:block">
-          {/* Small jade disc behind the frame — an underline, not a spotlight. */}
+          {/* Small jade disc behind the frame - an underline, not a spotlight. */}
           <div
             aria-hidden
             className="pointer-events-none absolute top-1/2 left-1/2 h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-jade-500/20 blur-[48px]"
@@ -62,11 +64,11 @@ function FeaturedCard({ project }: { project: ProjectMeta }) {
         </div>
       )}
     </Link>
-  )
+  );
 }
 
 export default function Work() {
-  const featured = projects.filter((p) => p.featured)
+  const featured = projects.filter((p) => p.featured);
 
   return (
     <Section id="work" padding="pt-8 pb-16 lg:pt-12 lg:pb-20">
@@ -83,5 +85,5 @@ export default function Work() {
         ))}
       </div>
     </Section>
-  )
+  );
 }

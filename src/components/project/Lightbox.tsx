@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { useEffect } from "react";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
 /**
  * Full-size view of one gallery still. Closes on Escape, on the backdrop and
@@ -13,27 +13,27 @@ export default function Lightbox({
   onClose,
   onStep,
 }: {
-  images: string[]
-  index: number
-  title: string
-  onClose: () => void
-  onStep: (delta: number) => void
+  images: string[];
+  index: number;
+  title: string;
+  onClose: () => void;
+  onStep: (delta: number) => void;
 }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') onStep(1)
-      if (e.key === 'ArrowLeft') onStep(-1)
-    }
-    window.addEventListener('keydown', onKey)
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") onStep(1);
+      if (e.key === "ArrowLeft") onStep(-1);
+    };
+    window.addEventListener("keydown", onKey);
     // The page behind must not scroll while the overlay is up.
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = overflow
-    }
-  }, [onClose, onStep])
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [onClose, onStep]);
 
   // No backdrop blur here: blurring a full-screen layer over a playing video
   // iframe is what made opening a shot stutter.
@@ -46,7 +46,7 @@ export default function Lightbox({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`${title} — screenshot ${index + 1} of ${images.length}`}
+      aria-label={`${title} - screenshot ${index + 1} of ${images.length}`}
       className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/96 p-3 sm:p-6"
     >
       <button
@@ -61,8 +61,8 @@ export default function Lightbox({
         <>
           <button
             onClick={(e) => {
-              e.stopPropagation()
-              onStep(-1)
+              e.stopPropagation();
+              onStep(-1);
             }}
             aria-label="Previous screenshot"
             className="absolute left-3 grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-ink-900/80 text-bone-300 transition-colors hover:border-white/25 hover:text-bone-100 sm:left-6"
@@ -71,8 +71,8 @@ export default function Lightbox({
           </button>
           <button
             onClick={(e) => {
-              e.stopPropagation()
-              onStep(1)
+              e.stopPropagation();
+              onStep(1);
             }}
             aria-label="Next screenshot"
             className="absolute right-3 grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-ink-900/80 text-bone-300 transition-colors hover:border-white/25 hover:text-bone-100 sm:right-6"
@@ -99,5 +99,5 @@ export default function Lightbox({
         </span>
       )}
     </motion.div>
-  )
+  );
 }

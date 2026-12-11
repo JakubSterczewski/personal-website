@@ -1,7 +1,7 @@
-# Portfolio — Jakub Sterczewski
+# Portfolio - Jakub Sterczewski
 
 Moja wizytówka: projekty, nad którymi pracowałem, z opisem tego, co w każdym z
-nich było faktycznie trudne. Strona jest w całości statyczna — `npm run build`
+nich było faktycznie trudne. Strona jest w całości statyczna - `npm run build`
 produkuje katalog `dist/`, który leży na zwykłym serwerze. Bez backendu i bez
 bazy danych.
 
@@ -36,22 +36,22 @@ Bez klucza strona działa normalnie, a formularz odsyła do adresu e-mail.
 
 ## Jak to jest poskładane
 
-- `src/pages/projects/<id>/` — jeden folder na projekt: `meta.ts` (tytuł,
-  stack, linki, zdjęcie — to czytają karty, filtry i prerender) oraz
+- `src/pages/projects/<id>/` - jeden folder na projekt: `meta.ts` (tytuł,
+  stack, linki, zdjęcie - to czytają karty, filtry i prerender) oraz
   `page.tsx`, czyli opis projektu pisany jako zwykły JSX wewnątrz wspólnego
   komponentu `ProjectPage`. Dowolny układ: akapity, panele, figury, diagram,
   własny komponent.
-- `src/components/project/body.tsx` — gotowe klocki do opisów: `Prose`,
+- `src/components/project/body.tsx` - gotowe klocki do opisów: `Prose`,
   `Panel`, `Notes`, `Steps`, `Facts`, `Figure`, `Diagram`, `Callout`, `Split`.
   Nie trzeba ich używać.
-- `src/data/portfolio.ts` — wszystko, co nie jest projektem: profil, stack,
+- `src/data/portfolio.ts` - wszystko, co nie jest projektem: profil, stack,
   edukacja, certyfikaty, repozytoria uczelniane.
-- `scripts/prerender.mjs` — po buildzie zapisuje osobny plik HTML dla każdego
+- `scripts/prerender.mjs` - po buildzie zapisuje osobny plik HTML dla każdego
   projektu, z własnym tytułem i tagami Open Graph, żeby crawlery i podglądy
   linków nie dostawały pustego SPA.
 
 Dodanie projektu to nowy folder z `meta.ts` i `page.tsx` oraz jedna linijka
-w `src/pages/projects/index.ts` — reszta (karta, filtr, prev/next, meta-tagi,
+w `src/pages/projects/index.ts` - reszta (karta, filtr, prev/next, meta-tagi,
 prerenderowany HTML) dzieje się sama.
 
 ## Wdrożenie

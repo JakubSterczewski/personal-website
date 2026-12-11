@@ -1,22 +1,26 @@
-import { ArrowUpRight } from 'lucide-react'
-import { coursework, profile } from '../../data/portfolio'
-import { Reveal, SECTION_RHYTHM, Section, SectionHeader } from '../primitives'
-import TechIcon from '../TechIcon'
+import { ArrowUpRight } from "lucide-react";
+import { coursework, profile } from "../../data/portfolio";
+import { Reveal, SECTION_RHYTHM, Section, SectionHeader } from "../primitives";
+import TechIcon from "../TechIcon";
 
-/** Hand-picked ceiling — past this the list reads as an index, not a portfolio. */
-const MAX_TILES = 15
+/** Hand-picked ceiling - past this the list reads as an index, not a portfolio. */
+const MAX_TILES = 15;
 
 /**
  * University coursework lives in its own organisation and in its own section.
- * It is listed for completeness — small assignments, honestly labelled, kept
+ * It is listed for completeness - small assignments, honestly labelled, kept
  * apart from the project work above so neither misrepresents the other.
  */
 export default function Coursework() {
   return (
-    <Section id="coursework" className="border-t border-white/8" padding={SECTION_RHYTHM}>
+    <Section
+      id="coursework"
+      className="border-t border-white/8"
+      padding={SECTION_RHYTHM}
+    >
       <SectionHeader
         title="University repositories"
-        lead="Course assignments from my Computer Science degree at PJATK, each in its own public repository. Short exercises rather than products — included so the record is complete."
+        lead="Course assignments from my Computer Science degree at PJATK, each in its own public repository. Short exercises rather than products - included so the record is complete."
       />
 
       <div className="grid gap-px overflow-hidden rounded-xl border border-white/8 bg-white/8 sm:grid-cols-2 lg:grid-cols-3">
@@ -34,10 +38,16 @@ export default function Coursework() {
                 </span>
                 <div className="min-w-0">
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-mono text-sm font-medium text-bone-100">{c.code}</span>
-                    <span className="font-mono text-[11px] text-jade-500">{c.language}</span>
+                    <span className="font-mono text-sm font-medium text-bone-100">
+                      {c.code}
+                    </span>
+                    <span className="font-mono text-[11px] text-jade-500">
+                      {c.language}
+                    </span>
                   </div>
-                  <p className="mt-1 truncate text-[13px] text-bone-500">{c.name}</p>
+                  <p className="mt-1 truncate text-[13px] text-bone-500">
+                    {c.name}
+                  </p>
                 </div>
               </div>
               <ArrowUpRight
@@ -59,5 +69,5 @@ export default function Coursework() {
         <ArrowUpRight size={13} />
       </a>
     </Section>
-  )
+  );
 }
