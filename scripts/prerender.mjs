@@ -20,23 +20,48 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
 
 /**
- * Preload tags for the two woff2 files.
+ * A preload tag for Inter, and only Inter.
  *
- * Without them a browser only learns the fonts exist after it has fetched
- * and parsed the stylesheet, which is a round trip too late: the text is
- * already painted in the fallback face and visibly reflows when the real one
- * lands. Their names are content-hashed, so they are read off disk rather
- * than written down.
+ * Without one a browser learns the font exists only after it has fetched and
+ * parsed the stylesheet, a round trip too late: the text is already painted
+ * in the fallback face and reflows when the real one lands.
+ *
+ * JetBrains Mono is deliberately left out. `preload` is a high-priority
+ * fetch, and on a narrow mobile link two of them compete for bandwidth with
+ * the render-blocking stylesheet -- which would push the first paint later,
+ * the opposite of the point. Inter carries the headline and the body copy;
+ * the mono face dresses small labels and can arrive whenever it arrives.
+ *
+ * Names are content-hashed, so they are read off disk rather than written
+ * down here.
  */
-async function fontPreloads() {
+async function interPreload() {
   const files = await readdir(resolve(dist, 'assets'))
-  return files
-    .filter((file) => file.endsWith('.woff2'))
-    .map(
-      (file) =>
-        `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`,
-    )
-    .join('\n    ')
+  const inter = files.find((file) => file.startsWith('inter-') && file.endsWith('.woff2'))
+  if (!inter) throw new Error('no Inter woff2 in dist/assets; did the font imports change?')
+
+  return `<link rel="preload" href="/assets/${inter}" as="font" type="font/woff2" crossorigin />`
+}
+
+/**
+ * Replaces the stylesheet link with the stylesheet itself.
+ *
+ * CSS blocks rendering, so with a `<link>` the browser cannot paint until it
+ * has parsed the HTML, discovered the tag, opened a second request and
+ * waited for it to come back. On a phone that round trip is most of the
+ * delay before anything appears. Inlined, the first response carries
+ * everything the first paint needs.
+ *
+ * It costs about 9 kB gzipped on each HTML file, which is a good trade
+ * against a whole round trip -- and a visitor loads one HTML file per visit,
+ * since every navigation after that is client-side.
+ */
+async function inlineStylesheet(html) {
+  const match = html.match(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/)
+  if (!match) throw new Error('no stylesheet link in dist/index.html')
+
+  const css = await readFile(resolve(dist, match[1].replace(/^\//, '')), 'utf8')
+  return html.replace(match[0], `<style>${css}</style>`)
 }
 
 function escapeHtml(value) {
@@ -79,10 +104,9 @@ if (!built.includes('<div id="root"></div>')) {
   throw new Error('dist/index.html has no empty #root to fill; did the client build change?')
 }
 
-const preloads = await fontPreloads()
-if (!preloads) throw new Error('no woff2 in dist/assets; did the font imports change?')
-
-const template = built.replace('</head>', `  ${preloads}\n  </head>`)
+const template = await inlineStylesheet(
+  built.replace('</head>', `  ${await interPreload()}\n  </head>`),
+)
 
 for (const page of pages) {
   const body = await render(page.url)

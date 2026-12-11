@@ -35,10 +35,14 @@ export default function Hero() {
     >
       <InteractiveGrid />
 
-      {/* Jade wash behind the headline - the same accent the cards carry. */}
+      {/* Jade wash behind the headline - the same accent the cards carry.
+          A blur samples an area proportional to the square of its radius, so
+          110px over a surface this size is among the most expensive things
+          the first paint has to do. Phones get 48px: the same glow, softer
+          edges, a fraction of the work. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[26rem] w-[46rem] max-w-[90vw] -translate-x-1/2 -translate-y-[60%] rounded-full bg-jade-500/10 blur-[110px]"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[26rem] w-[46rem] max-w-[90vw] -translate-x-1/2 -translate-y-[60%] rounded-full bg-jade-500/10 blur-[48px] md:blur-[110px]"
       />
 
       <div className="relative mx-auto w-full max-w-7xl">
@@ -92,7 +96,8 @@ export default function Hero() {
           </Link>
           <Link
             to="/#contact"
-            className="inline-flex items-center rounded-md border border-white/12 bg-ink-950/40 px-5 py-2.5 text-sm font-medium text-bone-100 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-white/[0.05]"
+            // The frosted fill is a desktop-only flourish: see the chips below.
+            className="inline-flex items-center rounded-md border border-white/12 bg-ink-950/70 px-5 py-2.5 text-sm font-medium text-bone-100 transition-colors md:bg-ink-950/40 md:backdrop-blur-sm hover:border-white/25 hover:bg-white/[0.05]"
           >
             Start a conversation
           </Link>
@@ -107,7 +112,11 @@ export default function Hero() {
           {MARKS.map((m) => (
             <li
               key={m}
-              className="flex items-center gap-2 rounded-lg border border-white/8 bg-ink-900/70 px-3 py-2 backdrop-blur-sm transition-colors hover:border-white/18 hover:bg-ink-850"
+              // Ten of these, each its own backdrop-filter pass, all in the
+              // first screen. On a phone they sit on a near-solid background
+              // where the blur is invisible anyway, so below `md` they get a
+              // slightly more opaque fill instead and the paint gets cheap.
+              className="flex items-center gap-2 rounded-lg border border-white/8 bg-ink-900/90 px-3 py-2 transition-colors md:bg-ink-900/70 md:backdrop-blur-sm hover:border-white/18 hover:bg-ink-850"
             >
               <span className="text-bone-300">
                 <TechIcon name={m} size={14} />

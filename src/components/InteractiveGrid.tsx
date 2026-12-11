@@ -79,10 +79,14 @@ export default function InteractiveGrid({
         }}
       />
 
-      {/* Highlight grid - same lines, brighter, clipped to a disc at the cursor. */}
+      {/* Highlight grid - same lines, brighter, clipped to a disc at the
+          cursor. `grid-glow` hides it on touch devices, where the effect
+          above has already bailed out: without a fine pointer this layer can
+          never light up, but it would still cost a composited layer and a
+          radial mask on every paint of the hero. */}
       <div
         ref={glow}
-        className="absolute inset-0 opacity-0 transition-opacity duration-500"
+        className="grid-glow absolute inset-0 opacity-0 transition-opacity duration-500"
         style={
           {
             backgroundImage:

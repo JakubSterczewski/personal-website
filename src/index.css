@@ -140,3 +140,17 @@
   animation: enter var(--enter-duration, 0.5s) cubic-bezier(0.22, 1, 0.36, 1)
     var(--enter-delay, 0s) both;
 }
+
+/**
+ * The cursor-following grid layer, hidden where there is no cursor.
+ *
+ * InteractiveGrid's effect already returns early without a fine pointer, so
+ * on a phone this layer sits at opacity 0 for the life of the page -- but it
+ * still costs a composited layer and a radial mask every time the hero is
+ * painted, which is exactly the budget the first screen cannot spare.
+ */
+@media (pointer: coarse) {
+  .grid-glow {
+    display: none;
+  }
+}

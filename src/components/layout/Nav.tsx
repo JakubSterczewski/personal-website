@@ -65,7 +65,12 @@ export default function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled
-          ? "border-b border-white/8 bg-ink-950/80 backdrop-blur-xl"
+          ? // Frosted glass only from `md` up. A backdrop-filter on a fixed,
+            // full-width bar makes the GPU re-blur a snapshot of the page
+            // behind it on every scrolled frame, which is what made this bar
+            // stutter on phones. Below `md` an almost-opaque fill reads the
+            // same and costs nothing.
+            "border-b border-white/8 bg-ink-950/95 md:bg-ink-950/80 md:backdrop-blur-xl"
           : "border-b border-transparent"
       }`}
     >
