@@ -1,79 +1,68 @@
 name: Deploy
 
+# Push only, and that is a security control, not a preference. The runner is
+# self-hosted on the box that serves every site, and this repository is
+# public: a `pull_request` trigger here would let anyone with a fork run code
+# on it. Anything that must react to a PR belongs on ubuntu-latest, in a
+# separate workflow.
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
-# Two pushes in quick succession would otherwise race to restart the same
-# container. Queue them instead of cancelling: a finished deploy should always
-# match some commit, never half of one.
+# Two pushes close together would otherwise race to rebuild and restart the
+# same container. Queue them rather than cancel: a finished deploy should
+# always correspond to some commit, never half of one.
 concurrency:
   group: deploy-production
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    outputs:
-      image: ${{ steps.image.outputs.name }}
+  deploy:
+    runs-on: [self-hosted, Linux, X64]
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+      # Everything happens inside the build: npm ci, tsc, vite and the
+      # prerender all run in the node stage of the Dockerfile. That is why the
+      # server needs Docker and nothing else -- no Node, no npm, no toolchain
+      # to keep in step with what the project expects.
+      #
+      # A type error fails the build, which fails the job, which means the
+      # running container is never replaced.
+      - name: Build the image
+        run: |
+          docker build \
+            --build-arg VITE_WEB3FORMS_ACCESS_KEY="${{ vars.VITE_WEB3FORMS_ACCESS_KEY }}" \
+            --tag portfolio:${{ github.sha }} \
+            --tag portfolio:latest \
+            .
 
-      - run: npm ci
+      # The image is already on the machine, so there is nothing to pull and
+      # no registry in the path. Compose sees a new portfolio:latest and
+      # recreates the container.
+      - name: Restart the container
+        working-directory: /home/deploy/infra/apps/portfolio
+        run: docker compose up -d
 
-      # `npm run build` runs tsc too, but as its own step a type error reads as
-      # "typecheck failed" in the run summary instead of hiding in build output.
-      - name: Typecheck
-        run: npm run typecheck
+      - name: Wait for it to come up healthy
+        run: |
+          for i in $(seq 1 30); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' portfolio 2>/dev/null || echo starting)
+            [ "$status" = healthy ] && echo "healthy after ${i}s" && exit 0
+            sleep 1
+          done
+          echo "container did not become healthy; last 50 log lines:"
+          docker logs --tail 50 portfolio
+          exit 1
 
-      - name: Resolve the image name
-        id: image
-        # GHCR rejects uppercase, and the owner is spelled "JakubSterczewski".
-        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
-
-      - uses: docker/setup-buildx-action@v3
-
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          # :latest is what the server pulls; the sha tag is what a rollback
-          # pins to, so every deploy stays addressable after the fact.
-          tags: |
-            ${{ steps.image.outputs.name }}:latest
-            ${{ steps.image.outputs.name }}:${{ github.sha }}
-          build-args: |
-            VITE_WEB3FORMS_ACCESS_KEY=${{ vars.VITE_WEB3FORMS_ACCESS_KEY }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      # The key on the server is restricted to a forced command, so the script
-      # below is a formality -- sshd runs the pull-and-restart either way. See
-      # the infra repo's README.
-      - name: Pull and restart on the server
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          script: deploy-portfolio
+      # Keeps the five most recent SHA tags so a rollback has something to go
+      # back to, then clears whatever the rebuild orphaned.
+      - name: Prune old images
+        if: always()
+        run: |
+          docker images portfolio --format '{{.Tag}}' \
+            | grep -v latest \
+            | tail -n +6 \
+            | xargs -r -I{} docker rmi portfolio:{} || true
+          docker image prune -f
