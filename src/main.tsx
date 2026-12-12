@@ -53,7 +53,8 @@ function start() {
  * `wheel` is in the list because desktop scrolling fires no pointer event,
  * and the sections below the fold wait on React to reveal them.
  */
-const CASCADE_ENDS_MS = 900
+// The last of the hero's entrances, the tech chips, ends at 0.5s + 0.7s.
+const CASCADE_ENDS_MS = 1300
 
 // Someone who asked for less motion has no animation to protect: the
 // reduced-motion rule in index.css collapses it.

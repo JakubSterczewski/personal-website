@@ -129,20 +129,51 @@
  * result matches what it asked Framer for. The reduced-motion block above
  * already neutralises this, as it does every other animation on the page.
  */
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(var(--enter-y, 0px));
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* One keyframes rule per rise distance, every value a literal.
+ *
+ * This used to be a single rule reading `translateY(var(--enter-y))`. Chrome
+ * composites that happily, but WebKit -- which is every browser on an
+ * iPhone -- does not hand keyframes that reference custom properties to the
+ * compositor. The animation then ran on the main thread, at the exact moment
+ * that thread is parsing a 180 kB page, swapping in web fonts and evaluating
+ * the bundle, and it dropped frames on every phone that tried it. With
+ * literal values the whole cascade runs off the main thread again.
+ *
+ * lib/motion.ts snaps a component's `initial.y` to the nearest of these. */
+@keyframes enter-0 {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes enter-6 {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-10 {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-14 {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-16 {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-20 {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-24 {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
 }
 
 .anim-enter {
-  animation: enter var(--enter-duration, 0.5s) cubic-bezier(0.22, 1, 0.36, 1)
-    var(--enter-delay, 0s) both;
+  /* Duration and delay may come from custom properties: they are resolved on
+     the element when the animation starts. Only the keyframes must not. */
+  animation: var(--enter-name, enter-0) var(--enter-duration, 0.5s)
+    cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0s) both;
   /* Asks for the compositor layer up front. Without it the browser promotes
      the element when the animation starts, so rasterising a headline this
      large happens in the first frame -- which is where the stutter on phones

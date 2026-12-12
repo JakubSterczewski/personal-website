@@ -49,6 +49,21 @@ function isMountEntrance(props: Record<string, unknown>) {
   )
 }
 
+/** The rise distances index.css has a literal `@keyframes enter-N` for. */
+const RISES = [0, 6, 10, 14, 16, 20, 24]
+
+/** The nearest rise index.css has keyframes for; see the note there on why
+ * the distance cannot simply be passed in as a custom property. */
+function keyframesFor(y: number) {
+  // Every entrance on the first screen rises; a drop from above would need
+  // keyframes of its own, so it settles for a plain fade rather than a rise.
+  const distance = Math.max(y, 0)
+  const nearest = RISES.reduce((best, rise) =>
+    Math.abs(rise - distance) < Math.abs(best - distance) ? rise : best,
+  )
+  return `enter-${nearest}`
+}
+
 function asCssEntrance(props: Record<string, unknown>) {
   const initial = props.initial as Target
   const { duration = 0.5, delay = 0 } = (props.transition ?? {}) as Transition
@@ -62,7 +77,7 @@ function asCssEntrance(props: Record<string, unknown>) {
     className,
     style: {
       ...(props.style as object),
-      '--enter-y': `${initial.y ?? 0}px`,
+      '--enter-name': keyframesFor(initial.y ?? 0),
       '--enter-duration': `${duration}s`,
       '--enter-delay': `${delay}s`,
     },

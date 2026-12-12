@@ -49,7 +49,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease }}
+          transition={{ duration: 0.5, ease }}
           className="font-mono text-xs tracking-[0.2em] text-bone-600 uppercase"
         >
           {profile.role} <span className="text-jade-500">·</span>{" "}
@@ -61,7 +61,7 @@ export default function Hero() {
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: 0, ease }}
+          transition={{ duration: 0.65, delay: 0.08, ease }}
           className="mx-auto mt-4 max-w-5xl text-[2.9rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-bone-100 sm:text-6xl lg:text-[4.75rem] xl:text-[5.6rem]"
         >
           {before}
@@ -74,7 +74,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.14, ease }}
+          transition={{ duration: 0.6, delay: 0.3, ease }}
           className="mx-auto mt-6 max-w-3xl text-[15px] leading-relaxed text-bone-500 md:text-[17px]"
         >
           {profile.intro}
@@ -83,7 +83,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.22, ease }}
+          transition={{ duration: 0.6, delay: 0.38, ease }}
           className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
           {/* No arrows here: both of these scroll down the page, and the labels
@@ -106,7 +106,7 @@ export default function Hero() {
         <motion.ul
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.34, ease }}
+          transition={{ duration: 0.7, delay: 0.5, ease }}
           className="mt-11 flex flex-wrap items-center justify-center gap-2"
         >
           {MARKS.map((m) => (
