@@ -113,7 +113,7 @@ export default function Archive() {
               <span className="relative">
                 {f.label}
                 <span
-                  className={`ml-1.5 font-mono text-[10px] ${active ? "text-ink-950/55" : "text-bone-600"}`}
+                  className={`ml-1.5 font-mono text-[10px] ${active ? "text-ink-950/60" : "text-bone-600"}`}
                 >
                   {count}
                 </span>
