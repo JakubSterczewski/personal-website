@@ -68,16 +68,9 @@ export default function InteractiveGrid({
       className={`pointer-events-none absolute inset-0 ${className}`}
       style={{ "--mx": "50%", "--my": "30%" } as React.CSSProperties}
     >
-      {/* Base grid - faint, always there, fading out towards the bottom. */}
-      <div
-        className="bg-grid absolute inset-0"
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 85% 70% at 50% 25%, black 25%, transparent 78%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 85% 70% at 50% 25%, black 25%, transparent 78%)",
-        }}
-      />
+      {/* Base grid - faint, always there, fading out towards the bottom. The
+          mask lives in index.css so a phone can be given a cheaper one. */}
+      <div className="bg-grid grid-base absolute inset-0" />
 
       {/* Highlight grid - same lines, brighter, clipped to a disc at the
           cursor. `grid-glow` hides it on touch devices, where the effect
@@ -100,9 +93,12 @@ export default function InteractiveGrid({
         }
       />
 
-      {/* A very soft warm-up of the background itself, same centre. */}
+      {/* A very soft warm-up of the background itself, same centre. Hidden on
+          touch alongside the highlight layer: with no cursor it is a static
+          smudge that the jade wash behind the headline already provides, and
+          one fewer layer under the entrance animation. */}
       <div
-        className="absolute inset-0"
+        className="grid-warm absolute inset-0"
         style={{
           background:
             "radial-gradient(420px circle at var(--mx) var(--my), rgba(53,164,122,0.05), transparent 70%)",

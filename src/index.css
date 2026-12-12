@@ -143,6 +143,11 @@
 .anim-enter {
   animation: enter var(--enter-duration, 0.5s) cubic-bezier(0.22, 1, 0.36, 1)
     var(--enter-delay, 0s) both;
+  /* Asks for the compositor layer up front. Without it the browser promotes
+     the element when the animation starts, so rasterising a headline this
+     large happens in the first frame -- which is where the stutter on phones
+     came from. */
+  will-change: opacity, transform;
 }
 
 /**
@@ -154,7 +159,36 @@
  * painted, which is exactly the budget the first screen cannot spare.
  */
 @media (pointer: coarse) {
-  .grid-glow {
+  .grid-glow,
+  .grid-warm {
     display: none;
+  }
+}
+
+/**
+ * The grid's fade-out, and the one piece of the hero backdrop a phone still
+ * pays for on every frame of the entrance animation.
+ *
+ * An elliptical mask has to be evaluated per pixel in two dimensions; a
+ * linear one is a single gradient down the page. The vignette is worth it on
+ * a desktop GPU and is not what anyone notices on a 6-inch screen.
+ */
+.grid-base {
+  mask-image: linear-gradient(to bottom, black 45%, transparent 88%);
+  -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 88%);
+}
+
+@media (min-width: 48rem) {
+  .grid-base {
+    mask-image: radial-gradient(
+      ellipse 85% 70% at 50% 25%,
+      black 25%,
+      transparent 78%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 85% 70% at 50% 25%,
+      black 25%,
+      transparent 78%
+    );
   }
 }
