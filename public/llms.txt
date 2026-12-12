@@ -1,0 +1,22 @@
+# Jakub Sterczewski
+
+Computer Science student and software developer in Warsaw. Full-stack web and
+mobile, interactive game systems in UEFN and Verse, and cloud infrastructure.
+This is a personal portfolio: selected projects, each with its own write-up on
+the engineering decisions behind it.
+
+## Sections
+
+- [Home](https://jakubsterczewski.pl/): overview, featured work, background and contact
+- [Sitemap](https://jakubsterczewski.pl/sitemap.xml): every page on the site
+
+## Featured projects
+
+- [AI UGC Video Generator](https://jakubsterczewski.pl/projects/video-generator): distributed pipeline turning a script and an avatar photo into a lip-synced vertical video
+- [Policy Checker](https://jakubsterczewski.pl/projects/policy-checker): procurement approval engine with configurable rules and an immutable evaluation history
+- [Wardrobe](https://jakubsterczewski.pl/projects/wardrobe-app): React Native app for cataloguing a wardrobe, with its own Supabase backend
+- [Country Hide and Seek](https://jakubsterczewski.pl/projects/country-hide-and-seek): multiplayer UEFN map with Verse game systems
+
+## Contact
+
+Through the form on the site, or the address listed there.

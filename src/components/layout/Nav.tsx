@@ -19,9 +19,13 @@ const LINKS = [
 function Logo() {
   return (
     <span className="grid h-7 w-7 place-items-center rounded-md border border-white/12 bg-white/[0.04]">
+      {/* 64px for an 18px mark: enough for any pixel density, where the
+          866x834 original was a hundred times more image than the slot. */}
       <img
-        src="/logo.png"
+        src="/logo-64.png"
         alt=""
+        width={64}
+        height={62}
         className="h-[18px] w-[18px] object-contain"
       />
     </span>

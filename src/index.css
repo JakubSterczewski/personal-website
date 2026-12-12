@@ -53,7 +53,11 @@
   --color-bone-100: #f4f4f3;
   --color-bone-300: #c2c2c0;
   --color-bone-500: #8a8a87;
-  --color-bone-600: #6a6a68;
+  /* The quietest text on the page, so it sets the accessibility floor. At
+     #6a6a68 it was 3.67:1 on ink-950 -- under the 4.5:1 WCAG AA wants for
+     text this size. This is the darkest grey that clears 4.5:1 on both the
+     page background and the cards. */
+  --color-bone-600: #7c7c7a;
 
   /* Accent - muted jade. Deliberately not the default AI indigo/violet. */
   --color-jade-400: #5fd3a4;

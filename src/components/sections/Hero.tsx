@@ -58,10 +58,14 @@ export default function Hero() {
 
         {/* `text-balance` keeps the two lines roughly even instead of leaving
             one orphaned word on the second row. */}
+        {/* Quicker than the rest of the cascade, and starting immediately:
+            this is the page's largest element, so the browser measures LCP by
+            when it finishes appearing. A 0.08s delay and a 0.65s fade put
+            that half a second later than it needed to be. */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.08, ease }}
+          transition={{ duration: 0.35, delay: 0, ease }}
           className="mx-auto mt-4 max-w-5xl text-[2.9rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-bone-100 sm:text-6xl lg:text-[4.75rem] xl:text-[5.6rem]"
         >
           {before}

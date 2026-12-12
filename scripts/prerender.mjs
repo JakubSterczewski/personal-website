@@ -14,7 +14,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { pages, render } from '../dist-ssr/entry-server.js'
+import { pages, render, SITE_URL } from '../dist-ssr/entry-server.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
@@ -72,6 +72,21 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;')
 }
 
+/** Points canonical and og:url at this route rather than the home page. */
+function applyUrl(html, url) {
+  const absolute = `${SITE_URL}${url === '/' ? '/' : url}`
+
+  return html
+    .replace(
+      /<link\s+rel="canonical"[\s\S]*?\/?>/,
+      `<link rel="canonical" href="${absolute}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:url"[\s\S]*?\/?>/,
+      `<meta property="og:url" content="${absolute}" />`,
+    )
+}
+
 /** Swaps the head tags a crawler reads for this particular route's. */
 function applyMeta(html, meta) {
   if (!meta) return html
@@ -111,7 +126,7 @@ const template = await inlineStylesheet(
 for (const page of pages) {
   const body = await render(page.url)
 
-  const html = applyMeta(template, page.meta).replace(
+  const html = applyUrl(applyMeta(template, page.meta), page.url).replace(
     '<div id="root"></div>',
     `<div id="root">${body}</div>`,
   )
@@ -121,7 +136,21 @@ for (const page of pages) {
   await writeFile(out, html)
 }
 
+// Generated rather than written by hand, from the same list that produced the
+// pages -- so a new project cannot end up missing from it.
+const listed = pages.filter((page) => page.listed)
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${listed
+  .map((page) => `  <url><loc>${SITE_URL}${page.url === '/' ? '/' : page.url}</loc></url>`)
+  .join('\n')}
+</urlset>
+`
+await writeFile(resolve(dist, 'sitemap.xml'), sitemap)
+
 // The SSR bundle is a build artefact, not something to deploy.
 await rm(resolve(root, 'dist-ssr'), { recursive: true, force: true })
 
-console.log(`prerender: wrote ${pages.length} pages with rendered markup`)
+console.log(
+  `prerender: wrote ${pages.length} pages and a sitemap of ${listed.length} URLs`,
+)
