@@ -23,13 +23,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Remember the version currently serving
+        # Kept as a tag rather than noted down somewhere, so the rollback
+        # below needs nothing but the local image store to work.
+        run: |
+          if docker image inspect portfolio:latest >/dev/null 2>&1; then
+            docker tag portfolio:latest portfolio:previous
+            echo "a previous version exists and can be rolled back to"
+          else
+            echo "no image yet - first deploy, nothing to roll back to"
+          fi
+
       # Everything happens inside the build: npm ci, tsc, vite and the
       # prerender all run in the node stage of the Dockerfile. That is why the
       # server needs Docker and nothing else -- no Node, no npm, no toolchain
       # to keep in step with what the project expects.
       #
-      # A type error fails the build, which fails the job, which means the
-      # running container is never replaced.
+      # A type error fails the build, which fails the job here, before the
+      # running container has been touched at all.
       - name: Build the image
         run: |
           docker build \
@@ -45,30 +56,67 @@ jobs:
         working-directory: /home/deploy/infra/apps/portfolio
         run: docker compose up -d
 
-      # Generous on purpose: the budget has to cover the container's own
-      # healthcheck interval, not just its startup. A loop shorter than that
-      # interval can only ever observe "starting".
-      - name: Wait for it to come up healthy
+      - name: Verify, and roll back if the new version does not serve
+        working-directory: /home/deploy/infra/apps/portfolio
         run: |
-          for i in $(seq 1 60); do
-            status=$(docker inspect -f '{{.State.Health.Status}}' portfolio 2>/dev/null || echo starting)
-            case "$status" in
-              healthy)   echo "healthy after ${i}s"; exit 0 ;;
-              unhealthy) echo "container reports unhealthy"; break ;;
-            esac
-            sleep 1
-          done
-          echo "container never became healthy (last status: ${status:-unknown})"
-          docker logs --tail 50 portfolio
+          set -u
+
+          healthy() {
+            [ "$(docker inspect -f '{{.State.Health.Status}}' portfolio 2>/dev/null)" = healthy ]
+          }
+
+          # Health alone only proves nginx is answering. This proves it is
+          # answering with the prerendered site: the app shell on its own is
+          # about 1.5 kB, while a real page is over 100 kB and carries the
+          # headline. It catches an empty or mis-rooted build, which a
+          # liveness probe is blind to by design.
+          serves_the_site() {
+            body=$(docker exec portfolio wget -qO- http://127.0.0.1/ 2>/dev/null) || return 1
+            [ "${#body}" -gt 50000 ] && printf '%s' "$body" | grep -q '<h1'
+          }
+
+          wait_up() {
+            for _ in $(seq 1 "$1"); do
+              healthy && serves_the_site && return 0
+              sleep 1
+            done
+            return 1
+          }
+
+          if wait_up 60; then
+            echo "new version is up and serving"
+            exit 0
+          fi
+
+          echo "::error::the new version never came up; rolling back"
+          docker logs --tail 50 portfolio || true
+
+          if docker image inspect portfolio:previous >/dev/null 2>&1; then
+            docker tag portfolio:previous portfolio:latest
+            docker compose up -d --force-recreate
+
+            if wait_up 30; then
+              echo "::warning::rolled back - the site is up on the previous version"
+            else
+              echo "::error::the rollback failed too; the site is down"
+            fi
+          else
+            echo "::error::no previous image to roll back to; the site is down"
+          fi
+
+          # Red even when the rollback worked. A green tick here would mean
+          # "deployed", and nothing was deployed -- that is exactly the lie
+          # an automatic rollback is prone to telling.
           exit 1
 
-      # Keeps the five most recent SHA tags so a rollback has something to go
-      # back to, then clears whatever the rebuild orphaned.
+      # Keeps the five most recent SHA tags so a rollback has somewhere to go,
+      # then clears whatever the rebuild orphaned. `latest` and `previous`
+      # are excluded: they are pointers to images this list already covers.
       - name: Prune old images
         if: always()
         run: |
           docker images portfolio --format '{{.Tag}}' \
-            | grep -v latest \
+            | grep -vE '^(latest|previous)$' \
             | tail -n +6 \
             | xargs -r -I{} docker rmi portfolio:{} || true
           docker image prune -f
