@@ -49,7 +49,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease }}
+          transition={{ duration: 0.4, ease }}
           className="font-mono text-xs tracking-[0.2em] text-bone-600 uppercase"
         >
           {profile.role} <span className="text-jade-500">·</span>{" "}
@@ -58,10 +58,6 @@ export default function Hero() {
 
         {/* `text-balance` keeps the two lines roughly even instead of leaving
             one orphaned word on the second row. */}
-        {/* Quicker than the rest of the cascade, and starting immediately:
-            this is the page's largest element, so the browser measures LCP by
-            when it finishes appearing. A 0.08s delay and a 0.65s fade put
-            that half a second later than it needed to be. */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -78,7 +74,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease }}
+          transition={{ duration: 0.45, delay: 0.14, ease }}
           className="mx-auto mt-6 max-w-3xl text-[15px] leading-relaxed text-bone-500 md:text-[17px]"
         >
           {profile.intro}
@@ -87,7 +83,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.38, ease }}
+          transition={{ duration: 0.45, delay: 0.22, ease }}
           className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
           {/* No arrows here: both of these scroll down the page, and the labels
@@ -110,7 +106,7 @@ export default function Hero() {
         <motion.ul
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5, ease }}
+          transition={{ duration: 0.5, delay: 0.34, ease }}
           className="mt-11 flex flex-wrap items-center justify-center gap-2"
         >
           {MARKS.map((m) => (
