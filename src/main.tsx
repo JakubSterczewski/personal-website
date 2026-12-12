@@ -35,44 +35,30 @@ function start() {
 }
 
 /**
- * In production, hydration waits for the entrance animation -- or for the
- * visitor, whichever comes first.
+ * Hydration starts once the fonts are in -- or after a second, or at the
+ * visitor's first interaction, whichever comes first.
  *
- * The hero's animation is pure CSS and needs no JavaScript. Hydration parses
- * and executes the whole bundle and saturates the main thread for a moment.
- * Run both at once, which is the default, and a phone drops frames through
- * the one animation anybody sees.
+ * The hero's copy under the headline animates in through Framer the moment
+ * React has hydrated (see Hero.tsx). A web font landing in the middle of that
+ * would relayout and repaint the text while it moves, so the fonts go first.
+ * Inter is preloaded and is usually already there by the time this runs, in
+ * which case this costs nothing.
  *
- * Nothing is lost by waiting, *as long as there is a page to look at*. Until
- * React attaches, the prerendered HTML is readable and scrollable, and its
- * links are real anchors to pages that are themselves prerendered. The parts
- * that genuinely need React -- the mobile menu, the lightbox, the contact
- * form -- all sit behind an interaction, and any interaction starts hydration
- * at once.
- *
- * `wheel` is in the list because desktop scrolling fires no pointer event,
- * and the sections below the fold wait on React to reveal them.
+ * The cap is there so a slow font cannot hold the page hostage: past it, the
+ * animation runs anyway and the font swaps in whenever it arrives. Any
+ * interaction starts hydration at once, because the parts that genuinely
+ * need React -- the mobile menu, the lightbox, the contact form -- all sit
+ * behind one.
  */
-// The last of the hero's entrances, the tech chips, ends at 0.5s + 0.7s.
-const CASCADE_ENDS_MS = 1300
+const FONT_WAIT_CAP_MS = 1000
 
-// Someone who asked for less motion has no animation to protect: the
-// reduced-motion rule in index.css collapses it.
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-if (!prerendered || calm) {
+if (!prerendered) {
   start()
 } else {
-  const timer = window.setTimeout(start, CASCADE_ENDS_MS)
+  document.fonts.ready.then(start)
+  window.setTimeout(start, FONT_WAIT_CAP_MS)
 
   for (const event of ['pointerdown', 'keydown', 'wheel'] as const) {
-    window.addEventListener(
-      event,
-      () => {
-        window.clearTimeout(timer)
-        start()
-      },
-      { once: true, passive: true },
-    )
+    window.addEventListener(event, start, { once: true, passive: true })
   }
 }

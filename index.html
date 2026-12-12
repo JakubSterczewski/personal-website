@@ -32,6 +32,17 @@
       content="https://jakubsterczewski.pl/thumbs/LYOAIZwsDiQ.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- The hero's copy under the headline ships at opacity 0 and waits for
+         React to fade it in (Hero.tsx). With no JavaScript, nothing would. -->
+    <noscript>
+      <style>
+        [data-hero-enter] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

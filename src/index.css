@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /**
- * The two faces, latin only.
+ * The one web font, latin only.
  *
- * The packages' own stylesheets declare seven subsets each -- cyrillic,
+ * The package's own stylesheet declares seven subsets -- cyrillic,
  * greek, vietnamese and so on. `unicode-range` means a browser never
  * downloads the ones it has no glyphs for, so those were costing nothing in
- * bandwidth, but they still shipped ten woff2 files into the image for
+ * bandwidth, but they still shipped woff2 files into the image for
  * nothing: the entire site needs exactly three characters outside ASCII
  * (`·`, `–`, `©`) and latin covers all three.
  *
@@ -25,22 +25,14 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: "JetBrains Mono Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 800;
-  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
-    format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* The system's own monospace: SF Mono on Apple, Cascadia or Consolas on
+     Windows, Roboto Mono or Droid Sans Mono on Android. It only dresses small
+     labels, and a web font for them was 40 kB and one more swap mid-load. */
   --font-mono:
-    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono",
+    "Liberation Mono", monospace;
 
   /* Surfaces - near-black, warm-neutral rather than blue-grey */
   --color-ink-950: #09090b;

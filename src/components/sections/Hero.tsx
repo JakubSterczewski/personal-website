@@ -1,4 +1,6 @@
-import { motion } from "../../lib/motion";
+// Straight from Framer, not through lib/motion: these entrances are meant to
+// wait for hydration, which is the one thing that wrapper exists to avoid.
+import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "../../data/portfolio";
 import { Link } from "react-router-dom";
 import InteractiveGrid from "../InteractiveGrid";
@@ -19,7 +21,50 @@ const MARKS = [
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/**
+ * The entrance for the copy under the headline, run by Framer once React has
+ * hydrated.
+ *
+ * The headline and the line above it are on screen from the first paint and
+ * never move: they are the page's largest element, so LCP lands as soon as
+ * the HTML does. Everything below waits, invisible, for hydration -- by then
+ * the page has parsed, the fonts are in and the bundle has run, so the
+ * animation has the main thread to itself on even a slow phone. Starting it
+ * during the load is what made it stutter.
+ *
+ * `transform` as a string rather than Framer's `y`: Framer can hand a whole
+ * transform to the Web Animations API, which runs it on the compositor; an
+ * individual `y` it animates from JavaScript, frame by frame.
+ *
+ * The price of the string: `<MotionConfig reducedMotion="user">` only knows to
+ * drop Framer's own `x`/`y`, so `calm` drops the movement here by hand. The
+ * fade stays, as it does everywhere else on the site.
+ *
+ * `data-hero-enter` is for the <noscript> rule in index.html: without
+ * JavaScript, nothing would ever lift the initial `opacity: 0`.
+ */
+function rise(
+  distance: number,
+  delay: number,
+  duration: number,
+  calm: boolean | null,
+) {
+  return {
+    "data-hero-enter": "",
+    initial: { opacity: 0, transform: `translateY(${distance}px)` },
+    animate: { opacity: 1, transform: "translateY(0px)" },
+    transition: {
+      duration,
+      delay,
+      ease,
+      ...(calm && { transform: { duration: 0 } }),
+    },
+  };
+}
+
 export default function Hero() {
+  const calm = useReducedMotion();
+
   // The accent word is coloured in place; if it ever stops matching the
   // headline, the sentence still renders whole.
   const parts = profile.headline.split(profile.headlineAccent);
@@ -46,22 +91,14 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto w-full max-w-7xl">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease }}
-          className="font-mono text-xs tracking-[0.2em] text-bone-600 uppercase"
-        >
+        <p className="font-mono text-xs tracking-[0.2em] text-bone-600 uppercase">
           {profile.role} <span className="text-jade-500">·</span>{" "}
           {profile.location}
-        </motion.p>
+        </p>
 
         {/* `text-balance` keeps the two lines roughly even instead of leaving
             one orphaned word on the second row. */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.08, ease }}
+        <h1
           className="mx-auto mt-4 max-w-5xl text-[2.9rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-bone-100 sm:text-6xl lg:text-[4.75rem] xl:text-[5.6rem]"
         >
           {before}
@@ -69,21 +106,17 @@ export default function Hero() {
             <span className="text-jade-400">{profile.headlineAccent}</span>
           )}
           {after}
-        </motion.h1>
+        </h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease }}
+          {...rise(14, 0, 0.6, calm)}
           className="mx-auto mt-6 max-w-3xl text-[15px] leading-relaxed text-bone-500 md:text-[17px]"
         >
           {profile.intro}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.38, ease }}
+          {...rise(14, 0.08, 0.6, calm)}
           className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
           {/* No arrows here: both of these scroll down the page, and the labels
@@ -104,9 +137,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.ul
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5, ease }}
+          {...rise(10, 0.2, 0.7, calm)}
           className="mt-11 flex flex-wrap items-center justify-center gap-2"
         >
           {MARKS.map((m) => (

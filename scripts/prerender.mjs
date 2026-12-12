@@ -20,17 +20,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
 
 /**
- * A preload tag for Inter, and only Inter.
+ * A preload tag for Inter, the one web font the site loads.
  *
  * Without one a browser learns the font exists only after it has fetched and
  * parsed the stylesheet, a round trip too late: the text is already painted
  * in the fallback face and reflows when the real one lands.
- *
- * JetBrains Mono is deliberately left out. `preload` is a high-priority
- * fetch, and on a narrow mobile link two of them compete for bandwidth with
- * the render-blocking stylesheet -- which would push the first paint later,
- * the opposite of the point. Inter carries the headline and the body copy;
- * the mono face dresses small labels and can arrive whenever it arrives.
  *
  * Names are content-hashed, so they are read off disk rather than written
  * down here.
